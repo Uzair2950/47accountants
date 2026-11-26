@@ -79,7 +79,7 @@ const HeroSection: React.FC = () => {
           <motion.div variants={itemVariants} className="hero-badge">
             <span className="hero-badge-dot" />
             <span className="hero-badge-text">
-              Trusted by 1,200+ Global Businesses
+              Trusted by Global Businesses
             </span>
           </motion.div>
 
@@ -138,13 +138,13 @@ const HeroSection: React.FC = () => {
             transition={{ duration: 0.8, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
           >
             <OptimizedImage
-              src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1200&h=900&fit=crop" 
-              alt="Accounting professionals collaborating" 
+              src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1200&h=900&fit=crop"
+              alt="Accounting professionals collaborating"
               width={1200}
               height={900}
               sizes="(max-width: 900px) 100vw, 48vw"
               priority
-              style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', borderRadius: '24px', border: '1px solid var(--border-gold)', boxShadow: 'var(--shadow-card)' }} 
+              style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', borderRadius: '24px', border: '1px solid var(--border-gold)', boxShadow: 'var(--shadow-card)' }}
             />
           </motion.div>
 

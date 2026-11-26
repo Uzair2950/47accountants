@@ -151,7 +151,7 @@ const TestimonialsSection: React.FC = () => {
           <motion.div className="testimonials-badge">
             <span className="testimonials-badge-dot" />
             <span className="testimonials-badge-text">
-              Trusted by 1,200+ Businesses
+              Trusted by Global Businesses
             </span>
           </motion.div>
 

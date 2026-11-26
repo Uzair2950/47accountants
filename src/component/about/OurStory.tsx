@@ -30,7 +30,7 @@ const OurStory: React.FC = () => {
       year: "2025",
       title: "Growing with Our Clients",
       description:
-        "Now serving 1,200+ global businesses with a 97% client retention rate, combining expert accountants with smart cloud accounting technology.",
+        "Now serving global businesses with a 97% client retention rate, combining expert accountants with smart cloud accounting technology.",
       icon: TrendingUp,
     },
   ];
@@ -52,7 +52,7 @@ const OurStory: React.FC = () => {
 
           <p className="story-text">
             What started as a small accountancy firm in London has grown into a
-            practice trusted by over 1,200 global businesses—built on expertise,
+            practice trusted by global businesses—built on expertise,
             integrity, and results.
           </p>
         </motion.div>

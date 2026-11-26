@@ -144,7 +144,7 @@ const CTASection: React.FC = () => {
           </motion.h2>
 
           <motion.p variants={itemVariants} className="cta-subheadline">
-            Join over 1,200 global businesses who trust 47 Accountants with their
+            Join global businesses who trust 47 Accountants with their
             accounting, tax compliance, and financial planning. Book your free
             consultation today.
           </motion.p>
