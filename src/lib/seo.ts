@@ -1,3 +1,5 @@
+import { pagePath } from "./pagePath";
+
 export const SITE_NAME = "47 Accountants";
 export const SITE_URL = "https://47accountants.com";
 export const DEFAULT_SOCIAL_IMAGE =
@@ -33,7 +35,7 @@ const SERVICE_SEO_ITEMS: ServiceSeoItem[] = [
   { slug: "company-secretarial", title: "Company Secretarial", description: "Confirmation statements, share transfers, director changes and company incorporation support.", image: "https://images.unsplash.com/photo-1507209696998-3c532be9b2b5?w=1200&h=800&fit=crop" },
 ];
 
-const BLOG_SEO_ITEMS: BlogSeoItem[] = [
+export const BLOG_SEO_ITEMS: BlogSeoItem[] = [
   {
     slug: "beyond-cost-cutting-why-global-businesses-are-re-thinking-outsourced-bookkeeping",
     title: "Beyond Cost Cutting: Why Global Businesses Are Re-Thinking Outsourced Bookkeeping",
@@ -128,7 +130,7 @@ export interface SeoDescriptor {
 
 export interface PublicRoute {
   path: string;
-  lastModified: string;
+  lastModified?: string;
   priority: number;
   changeFrequency: "weekly" | "monthly" | "yearly";
 }
@@ -223,14 +225,14 @@ const staticPages: Record<
   },
 };
 
-const normalisePath = (pathname: string): string => {
+export const normalisePath = (pathname: string): string => {
   const withoutQuery = pathname.split(/[?#]/, 1)[0] || "/";
   if (withoutQuery === "/") return "/";
   return withoutQuery.replace(/\/+$/, "") || "/";
 };
 
 const absoluteUrl = (path: string): string =>
-  path === "/" ? `${SITE_URL}/` : `${SITE_URL}${path}`;
+  SITE_URL + pagePath(path);
 
 const truncateDescription = (value: string): string =>
   value.length <= 160 ? value : `${value.slice(0, 157).trimEnd()}...`;
@@ -309,7 +311,7 @@ export const getSeoForPath = (pathname: string): SeoDescriptor => {
     if (service) {
       const seo = baseDescriptor(
         path,
-        `${service.title} Services | 47 Accountants`,
+        `${service.title.replace(/ Services$/, "")} Services | 47 Accountants`,
         service.description,
         service.image,
       );
@@ -371,7 +373,7 @@ export const getSeoForPath = (pathname: string): SeoDescriptor => {
           author: {
             "@type": "Person",
             name: post.author,
-            url: `${SITE_URL}/about#${personSlug(post.author)}`,
+            url: `${SITE_URL}/about/#${personSlug(post.author)}`,
           },
           publisher: {
             "@type": "Organization",
@@ -395,33 +397,30 @@ export const getSeoForPath = (pathname: string): SeoDescriptor => {
   };
 };
 
-const STATIC_ROUTE_DATE = "2026-09-19";
-
 export const PUBLIC_ROUTES: PublicRoute[] = [
-  { path: "/", lastModified: STATIC_ROUTE_DATE, priority: 1, changeFrequency: "weekly" },
-  { path: "/about", lastModified: STATIC_ROUTE_DATE, priority: 0.7, changeFrequency: "monthly" },
-  { path: "/services", lastModified: STATIC_ROUTE_DATE, priority: 0.9, changeFrequency: "monthly" },
+  { path: "/", priority: 1, changeFrequency: "weekly" },
+  { path: "/about", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/services", priority: 0.9, changeFrequency: "monthly" },
   ...SERVICE_SEO_ITEMS.map((service) => ({
     path: `/services/${service.slug}`,
-    lastModified: STATIC_ROUTE_DATE,
     priority: 0.8,
     changeFrequency: "monthly" as const,
   })),
-  { path: "/industries", lastModified: STATIC_ROUTE_DATE, priority: 0.7, changeFrequency: "monthly" },
-  { path: "/solutions/for-businesses", lastModified: STATIC_ROUTE_DATE, priority: 0.8, changeFrequency: "monthly" },
-  { path: "/solutions/outsource-workload", lastModified: STATIC_ROUTE_DATE, priority: 0.8, changeFrequency: "monthly" },
-  { path: "/contact", lastModified: STATIC_ROUTE_DATE, priority: 0.8, changeFrequency: "yearly" },
-  { path: "/blog", lastModified: STATIC_ROUTE_DATE, priority: 0.8, changeFrequency: "weekly" },
+  { path: "/industries", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/solutions/for-businesses", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/solutions/outsource-workload", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/contact", priority: 0.8, changeFrequency: "yearly" },
+  { path: "/blog", priority: 0.8, changeFrequency: "weekly" },
   ...BLOG_SEO_ITEMS.map((post) => ({
     path: `/blog/${post.slug}`,
     lastModified: post.modifiedAt,
     priority: 0.7,
     changeFrequency: "monthly" as const,
   })),
-  { path: "/privacy", lastModified: STATIC_ROUTE_DATE, priority: 0.2, changeFrequency: "yearly" },
-  { path: "/terms", lastModified: STATIC_ROUTE_DATE, priority: 0.2, changeFrequency: "yearly" },
-  { path: "/editorial-policy", lastModified: STATIC_ROUTE_DATE, priority: 0.4, changeFrequency: "yearly" },
-  { path: "/sitemap", lastModified: STATIC_ROUTE_DATE, priority: 0.3, changeFrequency: "monthly" },
+  { path: "/privacy", priority: 0.2, changeFrequency: "yearly" },
+  { path: "/terms", priority: 0.2, changeFrequency: "yearly" },
+  { path: "/editorial-policy", priority: 0.4, changeFrequency: "yearly" },
+  { path: "/sitemap", priority: 0.3, changeFrequency: "monthly" },
 ];
 
 const LEGACY_VARIATIONS = [
@@ -450,6 +449,6 @@ export const LEGACY_BLOG_REDIRECTS = Array.from({ length: 94 }, (_, offset) => {
 
   return {
     from: `/blog/${personSlug(legacyTitle)}`,
-    to: `/blog/${topic.slug}`,
+    to: pagePath(`/blog/${topic.slug}`),
   };
 });

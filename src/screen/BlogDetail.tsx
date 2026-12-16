@@ -1,5 +1,6 @@
 import React, { useEffect } from "react";
-import { useParams, Link } from "react-router-dom";
+import Link from "../component/common/PageLink";
+import { useParams } from "react-router-dom";
 import NavBar from "../component/common/Navbar";
 import Footer from "../component/common/Footer";
 import Breadcrumbs from "../component/common/Breadcrumbs";
@@ -63,7 +64,7 @@ const BlogDetail: React.FC = () => {
           />
           {/* Navigation link back */}
           <motion.div
-            initial={{ opacity: 0, x: -15 }}
+            initial={false}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.3 }}
           >
@@ -76,7 +77,7 @@ const BlogDetail: React.FC = () => {
           {/* Article Header */}
           <header className="blog-detail-header">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
             >
@@ -117,7 +118,7 @@ const BlogDetail: React.FC = () => {
 
           {/* Featured Header Image */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.98 }}
+            initial={false}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6, delay: 0.15 }}
             className="blog-detail-hero-img-wrapper"
@@ -140,7 +141,7 @@ const BlogDetail: React.FC = () => {
           {/* Article Content */}
           <div className="blog-article-content">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.2 }}
             >
@@ -168,6 +169,13 @@ const BlogDetail: React.FC = () => {
                   ))}
                 </ul>
               </div>
+
+              {post.category === "Practice Outsourcing" && (
+                <Link to="/solutions/outsource-workload">Explore white-label accounting support</Link>
+              )}
+              {post.category === "Managed Bookkeeping" && (
+                <Link to="/services/bookkeeping">Explore managed bookkeeping services</Link>
+              )}
 
               {/* Keywords / SEO Tags */}
               <div className="blog-footer-tags-wrapper">

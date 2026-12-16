@@ -12,7 +12,6 @@ const {
   getSeoForPath,
   LEGACY_BLOG_REDIRECTS,
   PUBLIC_ROUTES,
-  SITE_URL,
 } = await import(pathToFileURL(serverEntry).href);
 
 const template = await readFile(templatePath, "utf8");
@@ -69,15 +68,44 @@ ${structuredData}
   <!--seo-end-->`;
 };
 
+// Eagerly load the route CSS that Vite otherwise discovers only after React starts.
+const manifestPath = path.join(distDir, ".vite", "manifest.json");
+const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
+const screenNames = {
+  "/": "Home",
+  "/404": "NotFound",
+  "/solutions/for-businesses": "ForBusinessesPage",
+  "/solutions/outsource-workload": "WorkloadOutsourcingPage",
+};
+function pageTemplate(route) {
+  const name = screenNames[route] ??
+    (route.startsWith("/services/") ? "ServiceDetailPage" :
+      route.startsWith("/blog/") ? "BlogDetail" :
+        route.slice(1).replace(/(^|-)([a-z])/g, (_, prefix, letter) => letter.toUpperCase()));
+  const styles = new Set();
+  const visited = new Set(["index.html"]);
+  function addStyles(key) {
+    if (visited.has(key)) return;
+    visited.add(key);
+    const chunk = manifest[key];
+    if (!chunk) throw new Error("Missing Vite entry for " + key);
+    chunk.imports?.forEach(addStyles);
+    chunk.css?.forEach(file => styles.add(file));
+  }
+  addStyles("src/screen/" + name + ".tsx");
+  const tags = [...styles].map(file => '  <link rel="stylesheet" href="/' + file + '">');
+  return template.replace("</head>", [...tags, "</head>"].join("\n"));
+}
+
 const pageOutputPath = (routePath) => {
   if (routePath === "/") return path.join(distDir, "index.html");
   return path.join(distDir, routePath.slice(1), "index.html");
 };
 
-const writeRoute = async (routePath, renderPath = routePath) => {
+const writeRoute = async (routePath) => {
   const seo = getSeoForPath(routePath);
-  const markup = render(renderPath);
-  const html = template
+  const markup = render(new URL(seo.canonical).pathname);
+  const html = pageTemplate(routePath)
     .replace(/<!--seo-start-->[\s\S]*?<!--seo-end-->/, renderHead(seo))
     .replace('<div id="root"></div>', `<div id="root">${markup}</div>`);
   const outputPath = pageOutputPath(routePath);
@@ -90,15 +118,14 @@ for (const route of PUBLIC_ROUTES) {
 }
 
 const notFoundSeo = getSeoForPath("/404");
-const notFoundHtml = template
+const notFoundHtml = pageTemplate("/404")
   .replace(/<!--seo-start-->[\s\S]*?<!--seo-end-->/, renderHead(notFoundSeo))
   .replace('<div id="root"></div>', `<div id="root">${render("/404")}</div>`);
 await writeFile(path.join(distDir, "404.html"), notFoundHtml, "utf8");
 
 const sitemapEntries = PUBLIC_ROUTES.map(
   (route) => `  <url>
-    <loc>${route.path === "/" ? `${SITE_URL}/` : `${SITE_URL}${route.path}`}</loc>
-    <lastmod>${route.lastModified}</lastmod>
+    <loc>${getSeoForPath(route.path).canonical}</loc>${route.lastModified ? `\n    <lastmod>${route.lastModified}</lastmod>` : ""}
     <changefreq>${route.changeFrequency}</changefreq>
     <priority>${route.priority.toFixed(1)}</priority>
   </url>`,
@@ -131,6 +158,7 @@ await writeFile(
   "utf8",
 );
 
+await rm(manifestPath);
 await rm(path.join(distDir, "server"), { recursive: true, force: true });
 
 console.log(`Pre-rendered ${PUBLIC_ROUTES.length} canonical routes plus 404.html.`);

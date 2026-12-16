@@ -1,5 +1,7 @@
+import { normalisePath } from "../../lib/seo";
 import React, { useState, useEffect, useRef } from "react";
-import { Link, useLocation } from "react-router-dom";
+import Link from "./PageLink";
+import { useLocation } from "react-router-dom";
 import {
   Menu,
   X,
@@ -38,7 +40,7 @@ const NavBar: React.FC = () => {
   const [mobileSolutionsOpen, setMobileSolutionsOpen] = useState<boolean>(false);
 
   const { theme, toggleTheme } = useTheme();
-  const location = useLocation();
+  const pathname = normalisePath(useLocation().pathname);
   const servicesDropdownRef = useRef<HTMLLIElement>(null);
   const solutionsDropdownRef = useRef<HTMLLIElement>(null);
 
@@ -57,7 +59,7 @@ const NavBar: React.FC = () => {
     setMobileServicesOpen(false);
     setMobileSolutionsOpen(false);
     window.scrollTo({ top: 0, behavior: "smooth" });
-  }, [location.pathname]);
+  }, [pathname]);
 
   // Close dropdowns on outside click
   useEffect(() => {
@@ -139,8 +141,8 @@ const NavBar: React.FC = () => {
     },
   ];
 
-  const isServicesActive = location.pathname.startsWith("/services");
-  const isSolutionsActive = location.pathname.startsWith("/solutions");
+  const isServicesActive = pathname.startsWith("/services");
+  const isSolutionsActive = pathname.startsWith("/solutions");
 
   const menuVariants: Variants = {
     initial: { opacity: 0, height: 0 },
@@ -191,7 +193,7 @@ const NavBar: React.FC = () => {
 
   return (
     <motion.nav
-      initial={{ y: -100, opacity: 0 }}
+      initial={false}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
       className={`navbar ${scrolled ? "navbar-scrolled" : ""}`}
@@ -220,10 +222,10 @@ const NavBar: React.FC = () => {
             <motion.li whileHover={{ y: -2 }} transition={{ duration: 0.2 }}>
               <Link
                 to="/"
-                className={location.pathname === "/" ? "active" : ""}
+                className={pathname === "/" ? "active" : ""}
               >
                 Home
-                {location.pathname === "/" && (
+                {pathname === "/" && (
                   <motion.span
                     className="active-indicator"
                     layoutId="activeIndicator"
@@ -236,10 +238,10 @@ const NavBar: React.FC = () => {
             <motion.li whileHover={{ y: -2 }} transition={{ duration: 0.2 }}>
               <Link
                 to="/about"
-                className={location.pathname === "/about" ? "active" : ""}
+                className={pathname === "/about" ? "active" : ""}
               >
                 About
-                {location.pathname === "/about" && (
+                {pathname === "/about" && (
                   <motion.span
                     className="active-indicator"
                     layoutId="activeIndicator"
@@ -282,7 +284,7 @@ const NavBar: React.FC = () => {
                       <Link
                         key={item.path}
                         to={item.path}
-                        className={`service-dropdown-item ${location.pathname === item.path ? "active" : ""}`}
+                        className={`service-dropdown-item ${pathname === item.path ? "active" : ""}`}
                         onClick={() => setServicesDropdownOpen(false)}
                       >
                         <div className="service-dropdown-icon">
@@ -332,7 +334,7 @@ const NavBar: React.FC = () => {
                       <Link
                         key={item.path}
                         to={item.path}
-                        className={`service-dropdown-item ${location.pathname === item.path ? "active" : ""}`}
+                        className={`service-dropdown-item ${pathname === item.path ? "active" : ""}`}
                         onClick={() => setSolutionsDropdownOpen(false)}
                       >
                         <div className="service-dropdown-icon">
@@ -352,10 +354,10 @@ const NavBar: React.FC = () => {
             <motion.li whileHover={{ y: -2 }} transition={{ duration: 0.2 }}>
               <Link
                 to="/industries"
-                className={location.pathname === "/industries" ? "active" : ""}
+                className={pathname === "/industries" ? "active" : ""}
               >
                 Industries
-                {location.pathname === "/industries" && (
+                {pathname === "/industries" && (
                   <motion.span
                     className="active-indicator"
                     layoutId="activeIndicator"
@@ -368,10 +370,10 @@ const NavBar: React.FC = () => {
             <motion.li whileHover={{ y: -2 }} transition={{ duration: 0.2 }}>
               <Link
                 to="/blog"
-                className={location.pathname.startsWith("/blog") ? "active" : ""}
+                className={pathname.startsWith("/blog") ? "active" : ""}
               >
                 Blog
-                {location.pathname.startsWith("/blog") && (
+                {pathname.startsWith("/blog") && (
                   <motion.span
                     className="active-indicator"
                     layoutId="activeIndicator"
@@ -468,10 +470,10 @@ const NavBar: React.FC = () => {
               <motion.div variants={linkVariants} className="mobile-menu-item">
                 <Link
                   to="/"
-                  className={location.pathname === "/" ? "active-mobile" : ""}
+                  className={pathname === "/" ? "active-mobile" : ""}
                 >
                   Home
-                  {location.pathname === "/" && (
+                  {pathname === "/" && (
                     <motion.div
                       className="mobile-active-dot"
                       layoutId="mobileActiveDot"
@@ -483,10 +485,10 @@ const NavBar: React.FC = () => {
               <motion.div variants={linkVariants} className="mobile-menu-item">
                 <Link
                   to="/about"
-                  className={location.pathname === "/about" ? "active-mobile" : ""}
+                  className={pathname === "/about" ? "active-mobile" : ""}
                 >
                   About
-                  {location.pathname === "/about" && (
+                  {pathname === "/about" && (
                     <motion.div
                       className="mobile-active-dot"
                       layoutId="mobileActiveDot"
@@ -513,7 +515,7 @@ const NavBar: React.FC = () => {
                       <Link
                         key={item.path}
                         to={item.path}
-                        className={`mobile-dropdown-subitem ${location.pathname === item.path ? "active" : ""}`}
+                        className={`mobile-dropdown-subitem ${pathname === item.path ? "active" : ""}`}
                       >
                         <item.icon size={16} />
                         <span>{item.name}</span>
@@ -541,7 +543,7 @@ const NavBar: React.FC = () => {
                       <Link
                         key={item.path}
                         to={item.path}
-                        className={`mobile-dropdown-subitem ${location.pathname === item.path ? "active" : ""}`}
+                        className={`mobile-dropdown-subitem ${pathname === item.path ? "active" : ""}`}
                       >
                         <item.icon size={16} />
                         <span>{item.name}</span>
@@ -554,10 +556,10 @@ const NavBar: React.FC = () => {
               <motion.div variants={linkVariants} className="mobile-menu-item">
                 <Link
                   to="/industries"
-                  className={location.pathname === "/industries" ? "active-mobile" : ""}
+                  className={pathname === "/industries" ? "active-mobile" : ""}
                 >
                   Industries
-                  {location.pathname === "/industries" && (
+                  {pathname === "/industries" && (
                     <motion.div
                       className="mobile-active-dot"
                       layoutId="mobileActiveDot"
@@ -569,10 +571,10 @@ const NavBar: React.FC = () => {
               <motion.div variants={linkVariants} className="mobile-menu-item">
                 <Link
                   to="/blog"
-                  className={location.pathname.startsWith("/blog") ? "active-mobile" : ""}
+                  className={pathname.startsWith("/blog") ? "active-mobile" : ""}
                 >
                   Blog
-                  {location.pathname.startsWith("/blog") && (
+                  {pathname.startsWith("/blog") && (
                     <motion.div
                       className="mobile-active-dot"
                       layoutId="mobileActiveDot"

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
-import { Calendar, Clock, CheckCircle2, RefreshCw } from "lucide-react";
+import Link from "../common/PageLink";
+import { Calendar, CheckCircle2, RefreshCw } from "lucide-react";
 import { trackConversion } from "../../lib/analytics";
 
 interface CalendlyWidgetProps {
@@ -47,6 +47,7 @@ const CalendlyWidget: React.FC<CalendlyWidgetProps> = ({
   const [isLoading, setIsLoading] = useState(true);
   const [eventBooked, setEventBooked] = useState(false);
   const [hasConsent, setHasConsent] = useState(false);
+  const bookingTracked = useRef(false);
   const iframeRef = useRef<HTMLIFrameElement>(null);
 
   useEffect(() => {
@@ -82,8 +83,10 @@ const CalendlyWidget: React.FC<CalendlyWidgetProps> = ({
       if (
         e.origin === "https://calendly.com" &&
         e.source === iframeRef.current?.contentWindow &&
-        e.data?.event === "calendly.event_scheduled"
+        e.data?.event === "calendly.event_scheduled" &&
+        !bookingTracked.current
       ) {
+        bookingTracked.current = true;
         setEventBooked(true);
         trackConversion("calendly_booking");
       }
@@ -124,64 +127,9 @@ const CalendlyWidget: React.FC<CalendlyWidgetProps> = ({
       )}
 
       {isPlaceholder ? (
-        <div
-          style={{
-            background: "var(--bg-card)",
-            border: "1px dashed var(--border-gold)",
-            borderRadius: "20px",
-            padding: "40px 24px",
-            textAlign: "center",
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "center",
-            minHeight: "450px",
-          }}
-        >
-          <div
-            style={{
-              width: "60px",
-              height: "60px",
-              borderRadius: "50%",
-              background: "var(--color-gold-soft)",
-              color: "var(--color-gold-primary)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              marginBottom: "16px",
-            }}
-          >
-            <Calendar size={30} />
-          </div>
-          <h3 style={{ fontSize: "1.3rem", color: "var(--text-primary)", marginBottom: "8px" }}>
-            Calendly Scheduler Ready
-          </h3>
-          <p style={{ color: "var(--text-secondary)", maxWidth: "420px", lineHeight: 1.6, marginBottom: "20px" }}>
-            To activate live booking, add your official link in <code style={{ color: "var(--color-gold-primary)", background: "rgba(212,175,55,0.1)", padding: "2px 6px", borderRadius: "4px" }}>VITE_CALENDLY_URL</code> in your <code style={{ color: "var(--color-gold-primary)", background: "rgba(212,175,55,0.1)", padding: "2px 6px", borderRadius: "4px" }}>.env</code> file.
-          </p>
-
-          <div
-            style={{
-              background: "var(--bg-main)",
-              padding: "16px 20px",
-              borderRadius: "12px",
-              border: "1px solid var(--border-gold)",
-              fontSize: "0.85rem",
-              color: "var(--text-secondary)",
-              textAlign: "left",
-              width: "100%",
-              maxWidth: "480px",
-            }}
-          >
-            <div style={{ display: "flex", alignItems: "center", gap: "8px", fontWeight: 700, color: "var(--color-gold-primary)", marginBottom: "6px" }}>
-              <Clock size={16} />
-              <span>Required setting in .env:</span>
-            </div>
-            <pre style={{ margin: 0, fontFamily: "monospace", fontSize: "0.8rem", color: "#e2e8f0" }}>
-              VITE_CALENDLY_URL=https://calendly.com/your-username/30min
-            </pre>
-          </div>
-        </div>
+        <p>To schedule a consultation, use the enquiry form or email{" "}
+          <a href="mailto:info@47accountants.com">info@47accountants.com</a>.
+        </p>
       ) : !hasConsent ? (
         <div
           style={{

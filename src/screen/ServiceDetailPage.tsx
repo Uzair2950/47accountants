@@ -1,5 +1,7 @@
+import RelatedGuide from "../component/common/RelatedGuide";
 import React, { useState, useEffect } from "react";
-import { useParams, Link } from "react-router-dom";
+import Link from "../component/common/PageLink";
+import { useParams } from "react-router-dom";
 import { motion, AnimatePresence, Variants } from "framer-motion";
 import {
   ArrowRight,
@@ -99,7 +101,7 @@ const ServiceDetailPage: React.FC = () => {
 
         <div className="service-hero-container">
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
+            initial={false}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           >
@@ -411,6 +413,8 @@ const ServiceDetailPage: React.FC = () => {
               ))}
             </div>
           </div>
+
+          <RelatedGuide service={service.slug} />
 
           {/* ---------------- CTA Banner ---------------- */}
           <motion.div

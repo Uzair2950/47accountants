@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence, Variants } from "framer-motion";
 import {
   Plus,
@@ -27,7 +26,6 @@ interface FAQCategory {
 
 const FAQSection: React.FC = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
-  const navigate = useNavigate();
 
   const faqs: FAQCategory[] = [
     {
@@ -201,13 +199,13 @@ const FAQSection: React.FC = () => {
           </h2>
           <p className="faq-subheadline">
             Have questions about our accounting services or switching to 47 Accountants?
-            <span
+            <a
               className="faq-contact-link"
-              onClick={() => navigate("/contact")}
+              href="/contact/"
             >
               {" "}
               Speak with an accountant
-            </span>{" "}
+            </a>{" "}
             today.
           </p>
         </motion.div>
@@ -303,22 +301,22 @@ const FAQSection: React.FC = () => {
             </p>
           </div>
           <div className="faq-cta-buttons">
-            <motion.button
+            <motion.a
               className="faq-primary-button"
               whileHover={{ scale: 1.05, y: -2 }}
               whileTap={{ scale: 0.98 }}
-              onClick={() => navigate("/contact")}
+              href="/contact/"
             >
               Book Free Consultation
-            </motion.button>
-            <motion.button
+            </motion.a>
+            <motion.a
               className="faq-secondary-button"
               whileHover={{ scale: 1.05, y: -2 }}
               whileTap={{ scale: 0.98 }}
-              onClick={() => navigate("/services/bookkeeping")}
+              href="/services/bookkeeping/"
             >
               Explore Services
-            </motion.button>
+            </motion.a>
           </div>
         </motion.div>
       </div>

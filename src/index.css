@@ -211,3 +211,27 @@ button:focus-visible {
     margin-bottom: -10px;
   }
 }
+
+.hero-cta-group a, .faq-primary-button, .faq-secondary-button {
+  text-decoration: none;
+}
+
+/* Reveal motion content if the browser never initializes the application. */
+html:not(.app-ready) #root [style$="opacity:0"],
+html:not(.app-ready) #root [style*="opacity:0;"],
+html:not(.app-ready) #root [style*="opacity: 0;"] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.related-guide {
+  margin: 2rem auto;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.related-guide a {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

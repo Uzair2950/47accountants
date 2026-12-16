@@ -1,6 +1,6 @@
 import React from "react";
 import { ArrowRight } from "lucide-react";
-import { Link } from "react-router-dom";
+import Link from "../component/common/PageLink";
 import Breadcrumbs from "../component/common/Breadcrumbs";
 import Footer from "../component/common/Footer";
 import NavBar from "../component/common/Navbar";

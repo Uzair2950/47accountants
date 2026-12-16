@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import Link from "../component/common/PageLink";
 import NavBar from "../component/common/Navbar";
 import Footer from "../component/common/Footer";
 import "../css/legal/legal.css";

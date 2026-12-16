@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect } from "react";
-import { Link } from "react-router-dom";
+import Link from "../component/common/PageLink";
 import NavBar from "../component/common/Navbar";
 import Footer from "../component/common/Footer";
 import OptimizedImage from "../component/common/OptimizedImage";
@@ -77,7 +77,7 @@ const Blog: React.FC = () => {
         {/* Header Section */}
         <header className="blog-header-container">
           <motion.div
-            initial={{ opacity: 0, y: 25 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >

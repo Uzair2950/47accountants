@@ -1,5 +1,5 @@
 import React, { useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import Link from "../common/PageLink";
 import { motion, Variants } from "framer-motion";
 import { ArrowRight, CheckCircle, Zap, Shield, LucideIcon } from "lucide-react";
 import DeferredCaptcha from "../common/DeferredCaptcha";

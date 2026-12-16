@@ -1,5 +1,5 @@
 import React, { useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import Link from "../common/PageLink";
 import { motion } from "framer-motion";
 import { Mail, Phone, MessageCircle, Calendar, Send } from "lucide-react";
 import DeferredCaptcha from "../common/DeferredCaptcha";
@@ -10,6 +10,8 @@ import CalendlyWidget from "./CalendlyWidget";
 import "../../css/contact/contact-form.css";
 
 const ContactFormSection: React.FC = () => {
+  const bookingUrl = import.meta.env.VITE_CALENDLY_URL;
+  const bookingEnabled = bookingUrl && !bookingUrl.includes("your-calendly-username");
   const [activeTab, setActiveTab] = useState<"calendly" | "message">("message");
   const [formData, setFormData] = useState({
     firstName: "",
@@ -172,70 +174,71 @@ const ContactFormSection: React.FC = () => {
         </div>
 
         <div className="contact-form-card">
-          {/* Mode Switcher Tabs */}
-          <div
-            style={{
-              display: "flex",
-              gap: "10px",
-              marginBottom: "24px",
-              background: "var(--bg-main)",
-              padding: "6px",
-              borderRadius: "14px",
-              border: "1px solid var(--border-gold)",
-            }}
-          >
-            <button
-              type="button"
-              onClick={() => setActiveTab("calendly")}
+          {bookingEnabled && (
+            <div
               style={{
-                flex: 1,
-                padding: "12px 16px",
-                borderRadius: "10px",
-                border: "none",
-                fontSize: "0.95rem",
-                fontWeight: 700,
-                cursor: "pointer",
                 display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: "8px",
-                transition: "all 0.3s ease",
-                background: activeTab === "calendly" ? "var(--gradient-gold)" : "transparent",
-                color: activeTab === "calendly" ? "#000000" : "var(--text-secondary)",
-                boxShadow: activeTab === "calendly" ? "var(--shadow-gold)" : "none",
+                gap: "10px",
+                marginBottom: "24px",
+                background: "var(--bg-main)",
+                padding: "6px",
+                borderRadius: "14px",
+                border: "1px solid var(--border-gold)",
               }}
             >
-              <Calendar size={18} />
-              <span>Book via Calendly</span>
-            </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab("calendly")}
+                style={{
+                  flex: 1,
+                  padding: "12px 16px",
+                  borderRadius: "10px",
+                  border: "none",
+                  fontSize: "0.95rem",
+                  fontWeight: 700,
+                  cursor: "pointer",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: "8px",
+                  transition: "all 0.3s ease",
+                  background: activeTab === "calendly" ? "var(--gradient-gold)" : "transparent",
+                  color: activeTab === "calendly" ? "#000000" : "var(--text-secondary)",
+                  boxShadow: activeTab === "calendly" ? "var(--shadow-gold)" : "none",
+                }}
+              >
+                <Calendar size={18} />
+                <span>Book via Calendly</span>
+              </button>
 
-            <button
-              type="button"
-              onClick={() => setActiveTab("message")}
-              style={{
-                flex: 1,
-                padding: "12px 16px",
-                borderRadius: "10px",
-                border: "none",
-                fontSize: "0.95rem",
-                fontWeight: 700,
-                cursor: "pointer",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: "8px",
-                transition: "all 0.3s ease",
-                background: activeTab === "message" ? "var(--gradient-gold)" : "transparent",
-                color: activeTab === "message" ? "#000000" : "var(--text-secondary)",
-                boxShadow: activeTab === "message" ? "var(--shadow-gold)" : "none",
-              }}
-            >
-              <Send size={18} />
-              <span>Send Us a Message</span>
-            </button>
-          </div>
+              <button
+                type="button"
+                onClick={() => setActiveTab("message")}
+                style={{
+                  flex: 1,
+                  padding: "12px 16px",
+                  borderRadius: "10px",
+                  border: "none",
+                  fontSize: "0.95rem",
+                  fontWeight: 700,
+                  cursor: "pointer",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: "8px",
+                  transition: "all 0.3s ease",
+                  background: activeTab === "message" ? "var(--gradient-gold)" : "transparent",
+                  color: activeTab === "message" ? "#000000" : "var(--text-secondary)",
+                  boxShadow: activeTab === "message" ? "var(--shadow-gold)" : "none",
+                }}
+              >
+                <Send size={18} />
+                <span>Send Us a Message</span>
+              </button>
+            </div>
+          )}
 
-          {activeTab === "calendly" ? (
+          {bookingEnabled && activeTab === "calendly" ? (
             <div>
               <h2 className="contact-info-title" style={{ marginBottom: "8px", fontSize: "1.5rem" }}>
                 Select Date &amp; Time

@@ -73,7 +73,7 @@ const HeroSection: React.FC = () => {
         <motion.div
           className="hero-content"
           variants={containerVariants}
-          initial="hidden"
+          initial={false}
           animate="visible"
         >
           <motion.div variants={itemVariants} className="hero-badge">
@@ -95,23 +95,23 @@ const HeroSection: React.FC = () => {
           </motion.p>
 
           <motion.div className="hero-cta-group" variants={itemVariants}>
-            <motion.button
+            <motion.a
               className="hero-primary-btn"
               whileHover={{ scale: 1.02, y: -2 }}
               whileTap={{ scale: 0.98 }}
-              onClick={() => (window.location.href = "/contact")}
+              href="/contact/"
             >
               <span>Get a Free Consultation</span>
               <ArrowRight size={20} />
-            </motion.button>
-            <motion.button
+            </motion.a>
+            <motion.a
               className="hero-secondary-btn"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              onClick={() => (window.location.href = "/services")}
+              href="/services/"
             >
               View Our Services
-            </motion.button>
+            </motion.a>
           </motion.div>
 
           <motion.div variants={itemVariants} className="hero-trust-line">
@@ -133,7 +133,7 @@ const HeroSection: React.FC = () => {
         <div className="hero-visual-section">
           <motion.div
             className="hero-dashboard-mockup"
-            initial={{ opacity: 0, scale: 0.9, y: 40 }}
+            initial={false}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
           >

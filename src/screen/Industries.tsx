@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import Link from "../component/common/PageLink";
 import { motion, Variants } from "framer-motion";
 import {
   Building2,
@@ -57,7 +57,7 @@ const Industries: React.FC = () => {
 
         <div className="industries-hero-container">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >

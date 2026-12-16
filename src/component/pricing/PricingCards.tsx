@@ -146,7 +146,7 @@ const PricingCards: React.FC<PricingCardsProps> = ({ isAnnual }) => {
                 }`}
                 whileHover={{ scale: 1.02, y: -2 }}
                 whileTap={{ scale: 0.98 }}
-                onClick={() => (window.location.href = "/contact")}
+                onClick={() => (window.location.href = "/contact/")}
               >
                 <span>{plan.cta}</span>
                 <ArrowRight size={18} />

@@ -139,12 +139,7 @@ const ToolsSlider: React.FC = () => {
         >
           <p className="tools-cta-text">
             <strong>Supported across 100+ global financial systems</strong>. Using custom software?{" "}
-            <span
-              className="tools-cta-link"
-              onClick={() => (window.location.href = "/contact")}
-            >
-              Ask our accounting team →
-            </span>
+            <a className="tools-cta-link" href="/contact/">Ask our accounting team →</a>
           </p>
         </motion.div>
       </div>

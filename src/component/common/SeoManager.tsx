@@ -15,6 +15,7 @@ const SeoManager = () => {
   const location = useLocation();
 
   useEffect(() => {
+    document.documentElement.classList.add("app-ready");
     const seo = getSeoForPath(location.pathname);
     document.title = seo.title;
 
@@ -30,6 +31,15 @@ const SeoManager = () => {
     upsertMeta('meta[name="twitter:title"]', { name: "twitter:title", content: seo.title });
     upsertMeta('meta[name="twitter:description"]', { name: "twitter:description", content: seo.description });
     upsertMeta('meta[name="twitter:image"]', { name: "twitter:image", content: seo.image });
+
+    for (const [property, content] of [
+      ["article:published_time", seo.publishedAt],
+      ["article:modified_time", seo.modifiedAt],
+    ] as const) {
+      const selector = 'meta[property="' + property + '"]';
+      if (content) upsertMeta(selector, { property, content });
+      else document.head.querySelector(selector)?.remove();
+    }
 
     let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonical) {
