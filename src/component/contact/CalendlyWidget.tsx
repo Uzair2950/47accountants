@@ -27,9 +27,9 @@ const CalendlyWidget: React.FC<CalendlyWidgetProps> = ({
   url,
   height = "680px",
 }) => {
-  const envUrl = import.meta.env.VITE_CALENDLY_URL;
-  const defaultUrl = "https://calendly.com/your-calendly-username/30min";
-  const rawUrl = url || envUrl || defaultUrl;
+  const envUrl = import.meta.env.VITE_CALENDLY_URL?.trim();
+  const defaultUrl = "https://calendly.com/47accountants-info/30min";
+  const rawUrl = url || (envUrl && !envUrl.includes("your-calendly-username") ? envUrl : defaultUrl);
 
   // Add theme query parameters if not present
   const formatCalendlyUrl = (inputUrl: string): string => {
@@ -191,8 +191,13 @@ const CalendlyWidget: React.FC<CalendlyWidgetProps> = ({
               <span>Loading Calendly Scheduler...</span>
             </div>
           )}
+          <a href={rawUrl} target="_blank" rel="noopener noreferrer"
+            style={{ display: "inline-block", color: "var(--text-primary)", marginBottom: "12px" }}>
+            Open Calendly in a new tab ↗
+          </a>
           <iframe
             ref={iframeRef}
+            onLoad={() => setIsLoading(false)}
             src={finalUrl}
             width="100%"
             height={height}

@@ -1,11 +1,18 @@
 /* Contact Form - 47accountants Royal Theme */
 
 .contact-form-section {
+  --contact-email: #91b7eb;
+  --contact-meeting: #ff8686;
   width: 100%;
   background: var(--bg-card);
   padding: 100px 5vw;
   position: relative;
   border-top: 1px solid var(--border-subtle);
+}
+
+[data-theme="light"] .contact-form-section {
+  --contact-email: var(--color-navy-light);
+  --contact-meeting: var(--color-red);
 }
 
 .contact-form-container {
@@ -146,4 +153,18 @@
     grid-template-columns: 1fr;
     gap: 40px;
   }
+}
+#booking-section .contact-form-card {
+  scroll-margin-top: 100px;
+  min-width: 0;
+}
+
+.contact-item-details { overflow-wrap: anywhere; }
+.contact-tabs { flex-wrap: wrap; }
+.contact-tabs button { min-width: min(130px, 100%); }
+
+@media (max-width: 540px) {
+  #booking-section .contact-form-card,
+  #booking-section .contact-info-card { padding: 16px; }
+  #booking-section .contact-form-container { grid-template-columns: minmax(0, 1fr); }
 }

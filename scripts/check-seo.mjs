@@ -45,6 +45,15 @@ for (const url of urls) {
     await alternate.body?.cancel();
   }
   const html = await get(pathname);
+  const navbar = html.match(/<nav\b[^>]*class="navbar[^"]*"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+  assert.ok(navbar, "Missing main navigation on " + url);
+  assert.ok(navbar.includes('href="/contact/#booking-section"') && navbar.includes("Book Consultation"), "Missing booking link on " + url);
+  assert.ok(navbar.includes('href="/quote/') && navbar.includes("Get a Custom Quote"), "Missing quote link on " + url);
+  if (pathname === "/contact/") {
+    for (const label of ["Email Us", "Call Us", "Book a Meeting", "Book via Calendly", "Send Us a Message"]) {
+      assert.ok(html.includes(">" + label + "<"), "Missing contact option: " + label);
+    }
+  }
   const one = pattern => {
     const matches = [...html.matchAll(pattern)];
     assert.equal(matches.length, 1, url + " expected one " + pattern);

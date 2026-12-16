@@ -42,7 +42,8 @@ const NavBar: React.FC = () => {
   const [mobileSolutionsOpen, setMobileSolutionsOpen] = useState<boolean>(false);
 
   const { theme, toggleTheme } = useTheme();
-  const pathname = normalisePath(useLocation().pathname);
+  const location = useLocation();
+  const pathname = normalisePath(location.pathname);
   const servicesDropdownRef = useRef<HTMLLIElement>(null);
   const solutionsDropdownRef = useRef<HTMLLIElement>(null);
 
@@ -60,8 +61,8 @@ const NavBar: React.FC = () => {
     setSolutionsDropdownOpen(false);
     setMobileServicesOpen(false);
     setMobileSolutionsOpen(false);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }, [pathname]);
+    if (location.hash !== "#booking-section") window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [pathname, location.hash]);
 
   // Close dropdowns on outside click
   useEffect(() => {
@@ -426,6 +427,9 @@ const NavBar: React.FC = () => {
             )}
           </motion.button>
 
+          <Link to="/contact#booking-section" className="nav-cta-button consultation-link">
+            Book Consultation
+          </Link>
           <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
             <Link to={quotePath} className="nav-cta-button">
               <span>Get a Custom Quote</span>
@@ -612,7 +616,10 @@ const NavBar: React.FC = () => {
                 variants={linkVariants}
                 className="mobile-cta-wrapper"
               >
-                <Link to={quotePath} className="mobile-cta-button">
+                <Link to="/contact#booking-section" className="mobile-cta-button consultation-link" onClick={() => setIsOpen(false)}>
+                  Book Consultation
+                </Link>
+                <Link onClick={() => setIsOpen(false)} to={quotePath} className="mobile-cta-button">
                   <span>Get a Custom Quote</span>
                   <ArrowRight size={18} />
                 </Link>
