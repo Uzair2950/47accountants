@@ -95,7 +95,7 @@ const ContactFormSection: React.FC = () => {
       icon: Mail,
       title: "Email Us",
       description:
-        "Send us your enquiry anytime and a qualified accountant will respond within 1 business day.",
+        "Send us your enquiry anytime and our team will follow up.",
       detail: "info@47accountants.com",
       accentBg: "var(--color-navy-soft)",
       accentColor: "var(--color-navy-light)",
@@ -115,7 +115,7 @@ const ContactFormSection: React.FC = () => {
       icon: MessageCircle,
       title: "Book a Meeting",
       description:
-        "Schedule a free 30-minute consultation with one of our ACCA-qualified accountants at your convenience.",
+        "Schedule a free 30-minute consultation with our team at your convenience.",
       detail: "Click to Schedule →",
       accentBg: "var(--color-red-soft)",
       accentColor: "var(--color-red)",
@@ -133,7 +133,7 @@ const ContactFormSection: React.FC = () => {
           </p>
 
           <div className="contact-info-list">
-            {contactInfo.map((info, index) => (
+            {contactInfo.filter(info => !info.action || bookingEnabled).map((info, index) => (
               <div
                 key={index}
                 className="contact-item"

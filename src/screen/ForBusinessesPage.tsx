@@ -193,7 +193,7 @@ const ForBusinessesPage: React.FC = () => {
             <span className="service-section-badge">Complete Coverage</span>
             <h2 className="service-section-title">What We Take Off Your Plate</h2>
             <p className="service-section-subtitle">
-              From daily bookkeeping to statutory HMRC tax filings and corporate advisory—everything is handled.
+              We confirm which services apply where you operate. HMRC and Companies House work relates to UK obligations.
             </p>
           </motion.div>
 
@@ -228,7 +228,7 @@ const ForBusinessesPage: React.FC = () => {
             <span className="service-section-badge">Zero Downtime</span>
             <h2 className="service-section-title">How Onboarding Works</h2>
             <p className="service-section-subtitle">
-              A 4-step effortless transition process managed completely by our qualified team.
+              Four steps to agree your scope, transfer records and start reporting.
             </p>
           </motion.div>
 

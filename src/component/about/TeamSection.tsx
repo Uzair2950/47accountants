@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import OptimizedImage from "../common/OptimizedImage";
 import "../../css/about/team-section.css";
 
-import teamMember1 from "../../assets/image/team/teamMember1-optimized.webp";
+import teamMember1 from "../../assets/image/team/teamMember1.webp";
 import teamMember2 from "../../assets/image/team/teamMember2-optimized.webp";
 import teamMember3 from "../../assets/image/team/teamMember3-optimized.webp";
 import teamMember4 from "../../assets/image/team/teamMember4-optimized.webp";
@@ -19,7 +19,7 @@ const TeamSection: React.FC = () => {
       image: teamMember1,
     },
     {
-      name: "Khurram iqbal",
+      name: "Khurram Iqbal",
       id: "khurram-iqbal",
       role: "Portfolio Manager",
       image: teamMember2,
@@ -66,13 +66,12 @@ const TeamSection: React.FC = () => {
           </motion.div>
 
           <h2 className="team-headline">
-            Led by Visionaries,
-            <span className="team-gradient-text"> Powered by Passion</span>
+            The People Behind
+            <span className="team-gradient-text"> 47 Accountants</span>
           </h2>
 
           <p className="team-subheadline">
-            Our diverse team of experts brings together decades of experience in
-            finance, technology, and customer success.
+            Meet the people who oversee your accounting work, coordinate enquiries and support the technology behind our services.
           </p>
         </motion.div>
 

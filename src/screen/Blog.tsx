@@ -92,7 +92,7 @@ const Blog: React.FC = () => {
               </span>
             </h1>
             <p className="blog-subtitle">
-              Explore 100+ expert articles covering international compliance, corporate tax optimizations, VAT/GST thresholds, financial planning, and practice outsourcing strategies.
+              Explore articles covering international compliance, corporate tax optimizations, VAT/GST thresholds, financial planning, and practice outsourcing strategies.
             </p>
           </motion.div>
         </header>

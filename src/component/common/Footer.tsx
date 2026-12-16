@@ -299,7 +299,7 @@ const Footer: React.FC = () => {
         <div className="footer-bottom">
           <div className="footer-bottom-content">
             <p className="footer-copyright">
-              © {new Date().getFullYear()} 47 Accountants Ltd. All rights
+              © {new Date().getFullYear()} 47 Accountants. All rights
               reserved.
             </p>
 

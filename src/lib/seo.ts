@@ -162,7 +162,7 @@ const staticPages: Record<
   { title: string; description: string; image?: string }
 > = {
   "/": {
-    title: "47 Accountants | Accounting, Tax & Outsourcing",
+    title: "Global Accounting & White-Label Services | 47 Accountants",
     description:
       "Accounting, tax, payroll, advisory and white-label outsourcing support for growing businesses and accounting practices.",
   },
@@ -189,7 +189,7 @@ const staticPages: Record<
       "Flexible accounting, tax, payroll and advisory support designed for startups, SMEs and growing international businesses.",
   },
   "/solutions/outsource-workload": {
-    title: "White-Label Accounting Outsourcing | 47 Accountants",
+    title: "White-Label Accounting for Accounting Firms | 47 Accountants",
     description:
       "Extend your accounting practice with white-label bookkeeping, tax, payroll and accounts-production support under a structured workflow.",
   },

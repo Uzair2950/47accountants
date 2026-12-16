@@ -68,7 +68,7 @@ const FAQSection: React.FC = () => {
         {
           question: "How do your VAT Services handle Making Tax Digital (MTD) and global sales taxes?",
           answer:
-            "We manage 100% MTD-compliant digital submissions directly with HMRC. We evaluate and optimize VAT scheme selection (Standard, Flat Rate, Cash Accounting) and manage complex cross-border VAT, One Stop Shop (OSS/IOSS), import VAT postponed accounting, and reverse charges.",
+            "We support MTD digital submissions directly with HMRC. We evaluate and optimize VAT scheme selection (Standard, Flat Rate, Cash Accounting) and manage complex cross-border VAT, One Stop Shop (OSS/IOSS), import VAT postponed accounting, and reverse charges.",
         },
         {
           question: "What falls under Company Secretarial services?",
@@ -105,7 +105,7 @@ const FAQSection: React.FC = () => {
         {
           question: "How do we transfer our existing financial records to 47 Accountants?",
           answer:
-            "Switching is seamless. Our qualified accountants manage your complete onboarding and hassle-free data transition from your current accountant or software within 2–3 business days with zero disruption to your daily operations.",
+            "We review your existing software, reporting deadlines and records before agreeing a handover schedule with you.",
         },
       ],
     },
@@ -117,12 +117,12 @@ const FAQSection: React.FC = () => {
         {
           question: "How does 47 Accountants charge for services?",
           answer:
-            "We operate on transparent, agreed-upon fixed monthly pricing with no hidden charges, unexpected billings, or setup fees. All routine support, filings, and advice are included in your custom monthly agreement.",
+            "We quote each engagement individually. Tell us your software, approximate transaction or client file volume, reporting frequency and deadlines. We agree the scope and fee before starting.",
         },
         {
           question: "How do you ensure our financial data remains secure?",
           answer:
-            "Your data security is paramount. We enforce bank-grade 256-bit encryption, strict multi-factor authentication, and full GDPR compliance. Your financial information is accessible strictly by your assigned accounting team on secure servers.",
+            "Please share only a summary in your first enquiry. We agree file access, data handling and approval responsibilities with you before work begins.",
         },
         {
           question: "How often will I receive financial reports?",

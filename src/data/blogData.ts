@@ -1,4 +1,4 @@
-import teamMember1 from "../assets/image/team/teamMember1-optimized.webp";
+import teamMember1 from "../assets/image/team/teamMember1.webp";
 import teamMember2 from "../assets/image/team/teamMember2-optimized.webp";
 import teamMember3 from "../assets/image/team/teamMember3-optimized.webp";
 import teamMember4 from "../assets/image/team/teamMember4-optimized.webp";
@@ -76,11 +76,11 @@ const UNIQUE_FINANCE_IMAGES = [
 ];
 
 const AUTHORS = [
-  { name: "Muhammad Sheheryar Khan", role: "Managing Partner & Senior Financial Advisor", avatar: teamMember1 },
-  { name: "Khurram Iqbal", role: "Portfolio Manager & Tax Strategist", avatar: teamMember2 },
-  { name: "Bilal Ahmed", role: "Portfolio Manager & Audit Specialist", avatar: teamMember3 },
+  { name: "Muhammad Sheheryar Khan", role: "Managing Partner", avatar: teamMember1 },
+  { name: "Khurram Iqbal", role: "Portfolio Manager", avatar: teamMember2 },
+  { name: "Bilal Ahmed", role: "Portfolio Manager", avatar: teamMember3 },
   { name: "Mahmood Alam", role: "Chief Business Development Officer", avatar: teamMember4 },
-  { name: "Zeeshan Ghafoor", role: "Portfolio Manager & Practice Advisory", avatar: teamMember6 },
+  { name: "Zeeshan Ghafoor", role: "Portfolio Manager", avatar: teamMember6 },
   { name: "Uzair Muhammad", role: "Chief Technology Officer", avatar: teamMember5 },
 ];
 
@@ -176,16 +176,16 @@ const BASE_TOPICS: CoreTopic[] = [
   {
     category: "Practice Outsourcing",
     title: "Scaling Accounting Practices Globally: The Power of White-Label Subcontracting",
-    excerpt: "How leading accounting practices leverage dedicated white-label offshore teams to cut operational costs by 60% while expanding high-margin business advisory services.",
+    excerpt: "How accounting firms can delegate bookkeeping and year-end preparation while keeping control of client relationships.",
     intro: "Accounting practices worldwide face intense margin pressure and severe local recruitment shortages. Forward-thinking partners are transforming their operating model by delegating routine compliance, bookkeeping, and payroll tasks to specialized white-label subcontracted accounting teams.",
     sections: [
       {
         heading: "1. Solving the Global Accountant Recruitment Shortage",
-        body: "Hiring and retaining qualified local accountants commands record salaries and training expenses. By partnering with established white-label firms like 47 Accountants, practices access experienced certified professionals operating under your brand at a fraction of local overhead."
+        body: "Before delegating work, list the files due this month and the hours your reviewers can spare. Start with repeatable tasks such as matching bank transactions and documenting discrepancies. Agree who resolves questions and who approves each file."
       },
       {
-        heading: "2. Bank-Grade Security & Seamless White-Label Workflows",
-        body: "Dedicated subcontracted staff operate directly within your existing cloud software ecosystem (Xero, QuickBooks, Sage) using your domain email addresses. ISO 27001 data security procedures and non-disclosure agreements guarantee complete confidentiality."
+        heading: "2. Access and confidentiality",
+        body: "Dedicated subcontracted staff operate directly within your existing cloud software ecosystem (Xero, QuickBooks, Sage) using your domain email addresses. Agree access permissions, confidentiality terms and file retention procedures before sharing any records."
       },
       {
         heading: "3. Shifting Practice Revenues to High-Margin Business Advisory",
@@ -229,7 +229,7 @@ const BASE_TOPICS: CoreTopic[] = [
     category: "Global Tax 2026",
     title: "Executive Profit Extraction & Spousal Tax Efficiency Strategies 2026",
     excerpt: "Strategic guide for company directors and enterprise owners on tax-efficient salary, dividend distributions, pension contributions, and asset structuring.",
-    intro: "Optimizing executive compensation requires a holistic strategy balancing salary extractions, dividend payouts, pension contributions, and personal asset holdings. Implementing multi-jurisdictional tax efficiency principles protects net family wealth while ensuring 100% statutory compliance.",
+    intro: "Optimizing executive compensation requires a holistic strategy balancing salary extractions, dividend payouts, pension contributions, and personal asset holdings. Compare the options with a professional familiar with the jurisdictions involved before making changes.",
     sections: [
       {
         heading: "1. Structuring Optimal Director Salary & Dividend Mix",
@@ -237,7 +237,7 @@ const BASE_TOPICS: CoreTopic[] = [
       },
       {
         heading: "2. Employer Pension Contributions as Tax-Deductible Profit Extraction",
-        body: "Direct company contributions into approved executive pension plans remain one of the most powerful tax mitigation tools. Pension contributions are 100% tax-deductible corporate expenses with zero personal income tax or social tax liability."
+        body: "Before choosing a pension contribution, ask a local adviser to check the plan rules, applicable limits and tax treatment for both the company and the director."
       },
       {
         heading: "3. Family Holding Companies & Asset Protection Structures",
@@ -246,7 +246,7 @@ const BASE_TOPICS: CoreTopic[] = [
     ],
     keyTakeaways: [
       "Balance director salary and dividend distributions to optimize annual personal tax brackets.",
-      "Maximize corporate pension contributions to extract profits completely tax-free.",
+      "Check the tax treatment of pension contributions in your jurisdiction.",
       "Structure asset holding companies to separate wealth accumulation from operational trading risks."
     ],
     keywords: ["Executive Tax Strategy 2026", "Dividend Optimization", "Director Salary Tax", "Corporate Pension Contribution", "Wealth Protection"]
@@ -284,11 +284,11 @@ export const FEATURED_OUTSOURCED_BOOKKEEPING_BLOG: BlogPost = {
     },
     {
       heading: "Why Trust Matters",
-      body: "Choosing an outsourcing partner isn’t simply about finding someone who can enter transactions. It’s about finding a team you can rely on. You need people who understand deadlines, communicate clearly, protect confidential information, and consistently deliver accurate work. At 47 Accountants Ltd, we believe long-term partnerships are built on trust, quality, and responsiveness. We work with businesses and accountancy firms across the UK, USA, Canada, Australia, New Zealand, and the Middle East, providing dependable bookkeeping support that fits seamlessly into their operations.",
+      body: "Choosing an outsourcing partner isn’t simply about finding someone who can enter transactions. It’s about finding a team you can rely on. You need people who understand deadlines, communicate clearly, protect confidential information, and consistently deliver accurate work. At 47 Accountants, we discuss your software, reporting needs and deadlines before agreeing a scope of work.",
     },
     {
-      heading: "Try Before You Decide",
-      body: "We understand that choosing a bookkeeping partner is an important decision. That’s why we’re offering one week of professional bookkeeping completely free for eligible businesses and accountancy firms that require daily bookkeeping. It’s a simple opportunity to experience how we work, evaluate the quality of our service, and see whether we’re the right fit for your business—without any obligation. Sometimes the best way to build trust isn’t through a sales pitch. It’s through delivering great work from day one.",
+      heading: "What to Include in a Quote Request",
+      body: "Start with your accounting platform, the number of bank accounts and monthly transactions, and the last period you reconciled. If you run a practice, include the approximate number of files and your review deadlines. Share a summary first and keep client records private until access arrangements are agreed.",
     },
     {
       heading: "Giving You Confidence for Better Business Decisions",
@@ -298,13 +298,13 @@ export const FEATURED_OUTSOURCED_BOOKKEEPING_BLOG: BlogPost = {
   keyTakeaways: [
     "Outsourced bookkeeping provides consistency, accuracy, and strategic growth capacity beyond simple cost reduction.",
     "Cloud accounting platforms (Xero, QuickBooks, Sage) enable secure, real-time global financial collaboration.",
-    "Experience 1 week of free professional bookkeeping with 47 Accountants Ltd for eligible daily bookkeeping operations.",
+    "Ask for a written scope that separates initial cleanup from ongoing bookkeeping.",
   ],
   keywords: [
     "Outsourced Bookkeeping 2026",
     "Mahmood Alam",
     "Cloud Accounting",
-    "47 Accountants Free Trial",
+    "Bookkeeping Quote",
     "Global Practice Delegation",
     "UK USA Canada Australia Middle East Bookkeeping",
   ],

@@ -63,7 +63,7 @@ const ContactHero: React.FC = () => {
           <p className="contact-hero-description">
             Have questions about 47 Accountants? Our team is ready to help. Reach
             out via email, phone, or fill out the form below and we'll get back
-            to you within 24 hours.
+            to you about the next steps.
           </p>
         </motion.div>
 

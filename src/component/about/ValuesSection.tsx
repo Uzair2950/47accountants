@@ -33,7 +33,7 @@ const ValuesSection: React.FC = () => {
       icon: Shield,
       title: "Integrity & Compliance",
       description:
-        "We uphold the highest standards of professional conduct—fully regulated, ACCA accredited, and always compliant.",
+        "We explain the scope of each engagement and agree who is responsible for reviewing and approving the work.",
     },
     {
       icon: Target,

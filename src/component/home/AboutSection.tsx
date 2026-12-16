@@ -53,9 +53,9 @@ const AboutSection: React.FC = () => {
     },
     {
       icon: Lock,
-      title: "Fully Compliant",
+      title: "Clear responsibilities",
       description:
-        "International standards compliant, certified accountants up to date with global tax legislation.",
+        "We agree who prepares, reviews and submits each filing for your jurisdiction.",
     },
     {
       icon: Users,
@@ -66,9 +66,9 @@ const AboutSection: React.FC = () => {
   ];
 
   const features: Feature[] = [
-    { icon: Target, label: "100% on-time filing guarantee" },
+    { icon: Target, label: "Agreed deadlines and handovers" },
     { icon: Globe, label: "Global coverage & cross-border advice" },
-    { icon: Zap, label: "Transparent fixed monthly fees" },
+    { icon: Zap, label: "Quotes based on your workload" },
   ];
 
   return (
@@ -121,10 +121,7 @@ const AboutSection: React.FC = () => {
           </motion.h2>
 
           <motion.p variants={itemVariants}>
-            At <strong>47 Accountants</strong>, we believe great accountancy goes
-            beyond basic compliance. We're a team of qualified, experienced international
-            accountants who work as a seamless extension of your business worldwide—keeping your
-            books accurate, your taxes optimised, and your cash flow healthy.
+            At <strong>47 Accountants</strong>, we help business owners reconcile payments and understand monthly results. For accounting firms, we prepare working papers for your team to review under your own brand.
           </motion.p>
 
           <motion.p variants={itemVariants}>

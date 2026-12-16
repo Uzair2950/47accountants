@@ -33,9 +33,9 @@ const HeroSection: React.FC = () => {
   };
 
   const floatingBadges: FloatingBadge[] = [
-    { icon: Shield, label: "HMRC Compliant", bgColor: "var(--color-navy)", textColor: "#ffffff", delay: 0.5 },
-    { icon: Zap, label: "MTD Ready", bgColor: "var(--color-gold-primary)", textColor: "var(--text-on-gold)", delay: 0.7 },
-    { icon: TrendingUp, label: "Tax Optimised", bgColor: "var(--color-red)", textColor: "#ffffff", delay: 0.9 },
+    { icon: Shield, label: "Bookkeeping", bgColor: "var(--color-navy)", textColor: "#ffffff", delay: 0.5 },
+    { icon: Zap, label: "Reporting", bgColor: "var(--color-gold-primary)", textColor: "var(--text-on-gold)", delay: 0.7 },
+    { icon: TrendingUp, label: "White-label support", bgColor: "var(--color-red)", textColor: "#ffffff", delay: 0.9 },
   ];
 
   return (
@@ -79,19 +79,17 @@ const HeroSection: React.FC = () => {
           <motion.div variants={itemVariants} className="hero-badge">
             <span className="hero-badge-dot" />
             <span className="hero-badge-text">
-              Trusted by Global Businesses
+              Global accounting support
             </span>
           </motion.div>
 
           <motion.h1 variants={itemVariants}>
-            Expert Accounting &amp; Tax Services for
-            <span className="hero-gradient-text"> Global Businesses</span>
+            Accounting for Businesses
+            <span className="hero-gradient-text"> &amp; Accounting Firms</span>
           </motion.h1>
 
           <motion.p variants={itemVariants} className="hero-description">
-            47 Accountants delivers expert bookkeeping, tax compliance, payroll,
-            and business advisory services tailored for global businesses. From HMRC
-            submissions to year-end accounts—we handle every detail.
+            Get help with bookkeeping, payroll and reporting for your business, or delegate client work to our white-label team. We confirm local filing requirements and fees with you before work begins.
           </motion.p>
 
           <motion.div className="hero-cta-group" variants={itemVariants}>
@@ -99,18 +97,19 @@ const HeroSection: React.FC = () => {
               className="hero-primary-btn"
               whileHover={{ scale: 1.02, y: -2 }}
               whileTap={{ scale: 0.98 }}
-              href="/contact/"
+              href="/solutions/for-businesses/"
             >
-              <span>Get a Free Consultation</span>
+              <span>For Businesses</span>
               <ArrowRight size={20} />
             </motion.a>
             <motion.a
               className="hero-secondary-btn"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              href="/services/"
+              href="/solutions/outsource-workload/"
             >
-              View Our Services
+              <span>For Accounting Firms</span>
+              <ArrowRight size={20} />
             </motion.a>
           </motion.div>
 
@@ -121,11 +120,11 @@ const HeroSection: React.FC = () => {
             </div>
             <div className="hero-trust-item">
               <span className="hero-trust-icon">✓</span>
-              <span>ACCA qualified accountants</span>
+              <span>Xero &amp; QuickBooks certifications</span>
             </div>
             <div className="hero-trust-item">
               <span className="hero-trust-icon">✓</span>
-              <span>Fixed monthly fees</span>
+              <span>Custom quotes</span>
             </div>
           </motion.div>
         </motion.div>

@@ -54,8 +54,8 @@ export const industriesData: IndustryData[] = [
       "Inventory cash flow forecasting & working capital planning",
     ],
     keyMetric: {
-      value: "99.8%",
-      label: "Payout reconciliation accuracy across 500k+ monthly transactions",
+      value: "Payouts",
+      label: "Match marketplace deposits to sales, fees and refunds",
     },
     recommendedServices: [
       { name: "Managed Bookkeeping", path: "/services/bookkeeping" },
@@ -84,8 +84,8 @@ export const industriesData: IndustryData[] = [
       "Flexible shopfloor staff payroll & auto-enrolment management",
     ],
     keyMetric: {
-      value: "Daily",
-      label: "Till receipt reconciliation for multi-location retail stores",
+      value: "Tills",
+      label: "Match till receipts to bank deposits across locations",
     },
     recommendedServices: [
       { name: "Managed Bookkeeping", path: "/services/bookkeeping" },
@@ -114,8 +114,8 @@ export const industriesData: IndustryData[] = [
       "Landlord turnover rent calculations & cash flow buffers",
     ],
     keyMetric: {
-      value: "Weekly",
-      label: "Prime cost & gross margin reports for food & beverage venues",
+      value: "Margins",
+      label: "Track food costs and gross margins by venue",
     },
     recommendedServices: [
       { name: "Payroll & Pensions", path: "/services/payroll-pensions" },
@@ -144,8 +144,8 @@ export const industriesData: IndustryData[] = [
       "Global payroll and director share option (EMI) advisory",
     ],
     keyMetric: {
-      value: "£1.2M+",
-      label: "In HMRC R&D tax credits claimed for tech clients",
+      value: "R&D",
+      label: "Separate project costs for review with a tax adviser",
     },
     recommendedServices: [
       { name: "Business Advisory", path: "/services/business-advisory" },
@@ -174,8 +174,8 @@ export const industriesData: IndustryData[] = [
       "Full cloud ledger management (Harvest/WorkflowMax to Xero)",
     ],
     keyMetric: {
-      value: "+18%",
-      label: "Average increase in net agency profit margins",
+      value: "Projects",
+      label: "Compare project fees with delivery costs",
     },
     recommendedServices: [
       { name: "Managed Bookkeeping", path: "/services/bookkeeping" },
@@ -204,8 +204,8 @@ export const industriesData: IndustryData[] = [
       "Development finance modeling & lender compliance packs",
     ],
     keyMetric: {
-      value: "100%",
-      label: "CIS compliance & zero late-filing penalty record",
+      value: "CIS",
+      label: "Organise UK subcontractor records and deductions",
     },
     recommendedServices: [
       { name: "Tax & Compliance", path: "/services/tax-compliance" },
@@ -234,8 +234,8 @@ export const industriesData: IndustryData[] = [
       "Year-end statutory accounts tailored for medical bodies",
     ],
     keyMetric: {
-      value: "150+",
-      label: "Medical professionals & clinics supported in the UK",
+      value: "Clinics",
+      label: "Reconcile patient payments and practice expenses",
     },
     recommendedServices: [
       { name: "Payroll & Pensions", path: "/services/payroll-pensions" },
@@ -264,8 +264,8 @@ export const industriesData: IndustryData[] = [
       "DAO treasury audit preparation & statutory compliance",
     ],
     keyMetric: {
-      value: "$50M+",
-      label: "In on-chain transaction volume audited & reconciled",
+      value: "Wallets",
+      label: "Match wallet transfers to exchange records",
     },
     recommendedServices: [
       { name: "Managed Bookkeeping", path: "/services/bookkeeping" },
@@ -294,8 +294,8 @@ export const industriesData: IndustryData[] = [
       "Cross-border VAT/GST registration, double tax treaty optimization & international filings",
     ],
     keyMetric: {
-      value: "30+",
-      label: "Countries represented across our global corporate client base",
+      value: "Currency",
+      label: "Reconcile international transactions and exchange differences",
     },
     recommendedServices: [
       { name: "Company Secretarial", path: "/services/company-secretarial" },

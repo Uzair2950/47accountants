@@ -167,6 +167,7 @@
 }
 
 .testimonial-author-image {
+  flex-shrink: 0;
   width: 56px;
   height: 56px;
   border-radius: 50%;
@@ -187,6 +188,7 @@
 }
 
 .testimonial-metric-badge {
+  margin-left: auto;
   padding: 8px 16px;
   border-radius: 50px;
   border: 1px solid;
@@ -199,6 +201,7 @@
 
 /* Nav Buttons - Fixed Position without jump animation */
 .testimonial-nav-button {
+  padding: 0;
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
@@ -255,12 +258,25 @@
     padding: 0 10px;
   }
 
+  .testimonial-nav-button {
+    top: auto;
+    bottom: 0;
+    width: 42px;
+    height: 42px;
+    transform: none;
+  }
+
+  .testimonials-dots-container {
+    height: 42px;
+    margin-top: 18px;
+  }
+
   .testimonial-nav-button-left {
-    left: -12px;
+    left: 10px;
   }
 
   .testimonial-nav-button-right {
-    right: -12px;
+    right: 10px;
   }
 
   .testimonial-card {

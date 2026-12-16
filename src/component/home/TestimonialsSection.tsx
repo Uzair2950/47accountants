@@ -1,7 +1,12 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronLeft, ChevronRight, Star, Quote } from "lucide-react";
+import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
 import OptimizedImage from "../common/OptimizedImage";
+import sarahPortrait from "../../assets/image/illustrations/sarah.webp";
+import jamesPortrait from "../../assets/image/illustrations/james.webp";
+import emilyPortrait from "../../assets/image/illustrations/emily.webp";
+import michaelPortrait from "../../assets/image/illustrations/michael.webp";
+import priyaPortrait from "../../assets/image/illustrations/priya.webp";
 import "../../css/home/testimonials.css";
 
 interface Testimonial {
@@ -10,7 +15,6 @@ interface Testimonial {
   role: string;
   company: string;
   image: string;
-  rating: number;
   text: string;
   metric: string;
   accentBg: string;
@@ -26,9 +30,7 @@ const TestimonialsSection: React.FC = () => {
       name: "Sarah Mitchell",
       role: "Director",
       company: "TechFlow Solutions Ltd",
-      image:
-        "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=400&fit=crop",
-      rating: 5,
+      image: sarahPortrait,
       text: "Switching to 47 Accountants was the best business decision I made. Our accounts are always done on time, and they’ve already saved us over £18,000 in tax through smart planning. Couldn’t be happier.",
       metric: "£18K tax saved",
       accentBg: "var(--color-gold-soft)",
@@ -39,9 +41,7 @@ const TestimonialsSection: React.FC = () => {
       name: "James Rodriguez",
       role: "Finance Director",
       company: "GrowthMetrics Ltd",
-      image:
-        "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&h=400&fit=crop",
-      rating: 5,
+      image: jamesPortrait,
       text: "Our monthly management accounts are crystal clear. The 47 Accountants team takes the time to explain exactly where our money is going and what we can do to improve margins. Genuinely proactive advice.",
       metric: "23% margin improvement",
       accentBg: "var(--color-navy-soft)",
@@ -52,9 +52,7 @@ const TestimonialsSection: React.FC = () => {
       name: "Emily Chen",
       role: "Founder",
       company: "Nova Ventures",
-      image:
-        "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&h=400&fit=crop",
-      rating: 5,
+      image: emilyPortrait,
       text: "As a business founder, I used to dread tax season. Now I don’t even think about it. 47 Accountants handles everything seamlessly—and they helped us structure our director salaries to save nearly £12,000 a year.",
       metric: "£12K saved per year",
       accentBg: "var(--color-red-soft)",
@@ -65,9 +63,7 @@ const TestimonialsSection: React.FC = () => {
       name: "Michael Thompson",
       role: "Operations Manager",
       company: "Summit Consulting",
-      image:
-        "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&h=400&fit=crop",
-      rating: 5,
+      image: michaelPortrait,
       text: "We never have to worry about HMRC deadlines or MTD submissions anymore. Every VAT return, payroll run, and tax filing is done accurately and on time. The compliance burden has completely lifted.",
       metric: "100% on-time filing",
       accentBg: "var(--color-navy-soft)",
@@ -78,9 +74,7 @@ const TestimonialsSection: React.FC = () => {
       name: "Priya Patel",
       role: "CFO",
       company: "Digital Dynamics",
-      image:
-        "https://images.unsplash.com/photo-1508214751196-bfd1411309df?w=400&h=400&fit=crop",
-      rating: 5,
+      image: priyaPortrait,
       text: "We’ve worked with three different accountants over the years. 47 Accountants is by far the most responsive and knowledgeable. They feel like a genuine partner in our growth.",
       metric: "97% client retention",
       accentBg: "var(--color-gold-soft)",
@@ -140,7 +134,7 @@ const TestimonialsSection: React.FC = () => {
         />
       </div>
 
-      <div className="testimonials-container">
+      <div className="testimonials-container" data-nosnippet="">
         <motion.div
           className="testimonials-header"
           initial={{ opacity: 0, y: 30 }}
@@ -151,20 +145,18 @@ const TestimonialsSection: React.FC = () => {
           <motion.div className="testimonials-badge">
             <span className="testimonials-badge-dot" />
             <span className="testimonials-badge-text">
-              Trusted by Global Businesses
+              Illustrative examples
             </span>
           </motion.div>
 
           <h2 className="testimonials-headline">
-            Don't Just Take Our Word for It—
-            <span className="testimonials-gradient-text">
-              {" "}
-              Hear from Our Clients
+            What Working Together
+            <span className="testimonials-gradient-text"> Could Look Like
             </span>
           </h2>
 
           <p className="testimonials-subheadline">
-            Join hundreds of satisfied global businesses who have transformed their accounting with 47 Accountants.
+            These sample testimonials are fictional. The portraits are AI-generated and the figures are illustrative.
           </p>
         </motion.div>
 
@@ -190,17 +182,7 @@ const TestimonialsSection: React.FC = () => {
                 />
               </div>
 
-              <div className="testimonial-rating">
-                {[...Array(activeTestimonial.rating)].map((_, i) => (
-                  <Star
-                    key={i}
-                    size={18}
-                    fill="var(--color-gold-primary)"
-                    color="var(--color-gold-primary)"
-                    strokeWidth={0}
-                  />
-                ))}
-              </div>
+              <strong className="testimonial-rating">Fictional example</strong>
 
               <p className="testimonial-text">"{activeTestimonial.text}"</p>
 
@@ -208,11 +190,10 @@ const TestimonialsSection: React.FC = () => {
                 <div className="testimonial-author-info">
                   <OptimizedImage
                     src={activeTestimonial.image}
-                    alt={activeTestimonial.name}
+                    alt=""
                     className="testimonial-author-image"
-                    width={400}
-                    height={400}
-                    sizes="64px"
+                    width={56}
+                    height={56}
                   />
                   <div className="testimonial-author-details">
                     <div className="testimonial-author-name">
@@ -246,7 +227,7 @@ const TestimonialsSection: React.FC = () => {
           <button
             className="testimonial-nav-button testimonial-nav-button-left"
             onClick={prevTestimonial}
-            aria-label="Previous testimonial"
+            aria-label="Previous fictional example"
           >
             <ChevronLeft size={28} strokeWidth={2.5} />
           </button>
@@ -254,7 +235,7 @@ const TestimonialsSection: React.FC = () => {
           <button
             className="testimonial-nav-button testimonial-nav-button-right"
             onClick={nextTestimonial}
-            aria-label="Next testimonial"
+            aria-label="Next fictional example"
           >
             <ChevronRight size={28} strokeWidth={2.5} />
           </button>
@@ -272,7 +253,7 @@ const TestimonialsSection: React.FC = () => {
                       : "rgba(255, 255, 255, 0.2)",
                 }}
                 onClick={() => setActiveIndex(index)}
-                aria-label={`Go to testimonial ${index + 1}`}
+                aria-label={`Go to fictional example ${index + 1}`}
               />
             ))}
           </div>

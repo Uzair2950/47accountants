@@ -71,7 +71,7 @@ const Terms: React.FC = () => (
           <h2>Intellectual property</h2>
           <p>
             Unless otherwise stated, website text, design, branding and original
-            materials belong to 47 Accountants Ltd or its licensors. You may use
+            materials belong to 47 Accountants or its licensors. You may use
             the website for lawful personal or internal business purposes but may
             not republish substantial content without permission.
           </p>

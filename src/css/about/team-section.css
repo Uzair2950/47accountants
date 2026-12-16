@@ -90,8 +90,8 @@
 .team-image-wrapper {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 4.5;
-  height: 340px;
+  aspect-ratio: 1;
+  min-height: 340px;
   overflow: hidden;
   background: var(--bg-card);
 }

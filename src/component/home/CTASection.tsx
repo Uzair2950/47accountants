@@ -91,8 +91,8 @@ const CTASection: React.FC = () => {
 
   const features: CTAFeature[] = [
     { icon: Zap, text: "Free consultation" },
-    { icon: CheckCircle, text: "ACCA qualified" },
-    { icon: Shield, text: "Fixed monthly fees" },
+    { icon: CheckCircle, text: "Remote support" },
+    { icon: Shield, text: "Fees agreed upfront" },
   ];
 
   /* Deferred until supporting evidence is available.
@@ -144,9 +144,7 @@ const CTASection: React.FC = () => {
           </motion.h2>
 
           <motion.p variants={itemVariants} className="cta-subheadline">
-            Join global businesses who trust 47 Accountants with their
-            accounting, tax compliance, and financial planning. Book your free
-            consultation today.
+            Tell us about your business or practice, the software you use and your next deadline. We’ll discuss the work and prepare a tailored quote.
           </motion.p>
 
           <motion.form
@@ -187,7 +185,7 @@ const CTASection: React.FC = () => {
               onTokenChange={handleCaptchaToken}
             />
             <p className="cta-form-note">
-              Free consultation • No obligation • ACCA qualified accountants
+              Free consultation • No obligation • Custom quote
             </p>
             <p className="form-privacy-note">
               By submitting, you agree that we may use your details to respond

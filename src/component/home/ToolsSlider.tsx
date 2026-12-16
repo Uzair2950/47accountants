@@ -84,11 +84,11 @@ const ToolsSlider: React.FC = () => {
           transition={{ duration: 0.6 }}
         >
           <h2>
-            We Work With All Major
-            <span className="tools-gradient-text"> Accounting Platforms & Software</span>
+            Our
+            <span className="tools-gradient-text"> Accounting Tools</span>
           </h2>
           <p className="tools-intro">
-            Our qualified accountants seamlessly manage your finances across industry-leading global accounting software, payment systems, and financial platforms.
+            Our team holds Xero and QuickBooks certifications. Tell us which accounting, payment and banking tools you use so we can confirm how they fit together.
           </p>
         </motion.div>
 
@@ -138,7 +138,7 @@ const ToolsSlider: React.FC = () => {
           transition={{ duration: 0.6, delay: 0.2 }}
         >
           <p className="tools-cta-text">
-            <strong>Supported across 100+ global financial systems</strong>. Using custom software?{" "}
+            Using custom software?{" "}
             <a className="tools-cta-link" href="/contact/">Ask our accounting team →</a>
           </p>
         </motion.div>

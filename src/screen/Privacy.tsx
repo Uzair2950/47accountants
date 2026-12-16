@@ -18,7 +18,7 @@ const Privacy: React.FC = () => (
         <section>
           <h2>Who controls your information</h2>
           <p>
-            47 Accountants Ltd is responsible for the personal information
+            47 Accountants is responsible for the personal information
             collected through this website. Questions and privacy requests can
             be sent to <a href="mailto:info@47accountants.com">info@47accountants.com</a>.
           </p>

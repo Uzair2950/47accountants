@@ -74,9 +74,9 @@ export const servicesData: Record<string, ServiceData> = {
     accentColor: "var(--color-gold-primary)",
     softBg: "var(--color-gold-soft)",
     keyMetrics: [
-      { label: "Ledger Accuracy", value: "99.9%", desc: "Meticulous transaction categorization" },
-      { label: "Time Saved", value: "20+ hrs/mo", desc: "For business founders & finance teams" },
-      { label: "Closing Speed", value: "Monthly", desc: "Trial-balance ready management reports" },
+      { label: "Categorisation", value: "Entries", desc: "Review transaction categories and missing receipts" },
+      { label: "Reconciliation", value: "Matching", desc: "Match bank activity to ledger entries" },
+      { label: "Reporting", value: "Monthly", desc: "Trial balance and management reports" },
     ],
     features: [
       {
@@ -187,9 +187,9 @@ export const servicesData: Record<string, ServiceData> = {
     accentColor: "var(--color-navy)",
     softBg: "var(--color-navy-soft)",
     keyMetrics: [
-      { label: "Compliance Rate", value: "100%", desc: "On-time filing record with HMRC" },
-      { label: "Tax Savings", value: "Substantial", desc: "Through optimal allowances & relief claims" },
-      { label: "Penalty Guard", value: "Guaranteed", desc: "Complete protection against filing penalties" },
+      { label: "UK filings", value: "HMRC", desc: "Identify applicable forms and filing dates" },
+      { label: "Tax review", value: "Reliefs", desc: "Check expenses and relevant allowances" },
+      { label: "Before filing", value: "Review", desc: "Confirm figures and obtain approval" },
     ],
     features: [
       {
@@ -300,9 +300,9 @@ export const servicesData: Record<string, ServiceData> = {
     accentColor: "var(--color-gold-primary)",
     softBg: "var(--color-gold-soft)",
     keyMetrics: [
-      { label: "Profit Growth", value: "+25% Avg", desc: "Identified margin expansion opportunities" },
-      { label: "Cash Clarity", value: "12 Months", desc: "Forward-looking rolling cash forecasts" },
-      { label: "Executive Review", value: "Quarterly", desc: "Dedicated strategic board sessions" },
+      { label: "Profit analysis", value: "Margins", desc: "Compare costs across products and business units" },
+      { label: "Cash planning", value: "Forecast", desc: "Model collections, payments and cash needs" },
+      { label: "Decision support", value: "Review", desc: "Discuss priorities and assumptions" },
     ],
     features: [
       {
@@ -413,9 +413,9 @@ export const servicesData: Record<string, ServiceData> = {
     accentColor: "var(--color-navy)",
     softBg: "var(--color-navy-soft)",
     keyMetrics: [
-      { label: "On-Time Pay Runs", value: "100%", desc: "Guaranteed accurate payday execution" },
-      { label: "RTI Submissions", value: "Real-Time", desc: "Instant digital filing with HMRC" },
-      { label: "Team Satisfaction", value: "High", desc: "Self-service digital payslip portals" },
+      { label: "Payroll review", value: "Pay runs", desc: "Check pay changes and deductions" },
+      { label: "UK submissions", value: "RTI", desc: "Prepare payroll filing information" },
+      { label: "Employee records", value: "Payslips", desc: "Prepare individual pay statements" },
     ],
     features: [
       {
@@ -428,7 +428,7 @@ export const servicesData: Record<string, ServiceData> = {
       },
       {
         title: "HMRC Real Time Information (RTI) Filings",
-        desc: "FPS and EPS submissions completed punctually every pay cycle to guarantee full HMRC compliance.",
+        desc: "FPS and EPS submissions completed punctually every pay cycle to support UK payroll reporting.",
       },
       {
         title: "Workplace Pension Auto-Enrolment",
@@ -489,8 +489,8 @@ export const servicesData: Record<string, ServiceData> = {
         desc: "We manage mandatory re-enrolment and compliance communications to protect you from Pensions Regulator fines.",
       },
       {
-        title: "Secure & GDPR Compliant",
-        desc: "Employee financial details are managed in encrypted, cloud-secure systems.",
+        title: "Payroll data access",
+        desc: "Agree who can view employee records and approve each pay run.",
       },
     ],
     faqs: [
@@ -526,9 +526,9 @@ export const servicesData: Record<string, ServiceData> = {
     accentColor: "var(--color-red, #dc2626)",
     softBg: "rgba(220, 38, 38, 0.1)",
     keyMetrics: [
-      { label: "MTD Compliant", value: "100%", desc: "Direct HMRC digital API filing" },
-      { label: "Recovery Rate", value: "Maximized", desc: "Full input tax recovery optimization" },
-      { label: "Filing Accuracy", value: "Zero Errors", desc: "Rigorous pre-submission audits" },
+      { label: "Digital records", value: "MTD", desc: "Review UK VAT ledger entries" },
+      { label: "Purchase VAT", value: "Inputs", desc: "Check purchase invoices and eligible amounts" },
+      { label: "Pre-filing review", value: "Returns", desc: "Reconcile totals and flag exceptions" },
     ],
     features: [
       {
@@ -639,9 +639,9 @@ export const servicesData: Record<string, ServiceData> = {
     accentColor: "var(--color-gold-primary)",
     softBg: "var(--color-gold-soft)",
     keyMetrics: [
-      { label: "Filing Reliability", value: "100%", desc: "On-time Companies House compliance" },
-      { label: "Turnaround Time", value: "Same Day", desc: "For urgent company secretarial changes" },
-      { label: "Record Integrity", value: "Pristine", desc: "Up-to-date statutory registers & PSC records" },
+      { label: "Filing calendar", value: "Dates", desc: "Track Companies House deadlines" },
+      { label: "Company updates", value: "Changes", desc: "Prepare forms for director and shareholder changes" },
+      { label: "Company registers", value: "Records", desc: "Review statutory registers and PSC records" },
     ],
     features: [
       {
@@ -702,7 +702,7 @@ export const servicesData: Record<string, ServiceData> = {
       {
         step: "04",
         title: "Companies House Submission",
-        desc: "Instant filing with Companies House with official confirmation certificates archived in your cloud portal.",
+        desc: "Filing with Companies House with official confirmation certificates archived in your cloud portal.",
       },
     ],
     benefits: [

@@ -204,7 +204,7 @@ const BlogDetail: React.FC = () => {
               <div className="blog-consultation-cta">
                 <h3>Need Strategic Global Tax or Outsourcing Guidance?</h3>
                 <p>
-                  Our team of FCCA and CTA specialists can help your business or accountancy practice optimize profits, ensure 100% HMRC compliance, and scale efficiently.
+                  Tell us about your business or accounting practice. We can discuss the work, relevant jurisdictions and fees with you.
                 </p>
                 <Link to="/contact" className="blog-cta-button">
                   <span>Book Free Consultation</span>

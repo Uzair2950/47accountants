@@ -6,8 +6,8 @@ import "../../css/about/about-hero.css";
 
 const AboutHero: React.FC = () => {
   const stats = [
-    { icon: Sparkles, value: "12+ Years", label: "Team Members Experience" },
-    { icon: Target, value: "100%", label: "On-Time Filing" },
+    { icon: Sparkles, value: "Xero", label: "Team certification" },
+    { icon: Target, value: "QuickBooks", label: "Team certification" },
   ];
 
   return (
@@ -55,11 +55,11 @@ const AboutHero: React.FC = () => {
             transition={{ delay: 0.2, duration: 0.6 }}
           >
             <span className="about-hero-badge-dot" />
-            <span className="about-hero-badge-text">About 47accountants</span>
+            <span className="about-hero-badge-text">About 47 Accountants</span>
           </motion.div>
 
           <h1 className="about-hero-headline">
-            Your Trusted
+            Your
             <span className="about-hero-gradient-text">
               {" "}
               Global Accounting Partner
@@ -67,9 +67,7 @@ const AboutHero: React.FC = () => {
           </h1>
 
           <p className="about-hero-description">
-            We're on a mission to make expert accountancy accessible and
-            stress-free for businesses around the globe. Certified accountants,
-            transparent fees, and proactive financial advice—all in one place.
+            We support businesses and accounting practices worldwide. Our team holds Xero and QuickBooks certifications and can work with your existing accounting records.
           </p>
 
           <motion.div
@@ -159,8 +157,8 @@ const AboutHero: React.FC = () => {
               <Target size={20} />
             </div>
             <div className="floating-card-content">
-              <div className="floating-card-label">Mission-Driven</div>
-              <div className="floating-card-value">100%</div>
+              <div className="floating-card-label">Businesses</div>
+              <div className="floating-card-value">Bookkeeping</div>
             </div>
           </motion.div>
 
@@ -181,8 +179,8 @@ const AboutHero: React.FC = () => {
               <Users size={20} />
             </div>
             <div className="floating-card-content">
-              <div className="floating-card-label">Global Experts</div>
-              <div className="floating-card-value">Certified</div>
+              <div className="floating-card-label">Accounting firms</div>
+              <div className="floating-card-value">White-label support</div>
             </div>
           </motion.div>
         </motion.div>

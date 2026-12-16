@@ -487,3 +487,11 @@
     font-size: 24px;
   }
 }
+.hero-cta-group a {
+  flex: 1 1 0;
+  justify-content: center;
+  padding-inline: 12px;
+  text-align: center;
+}
+
+.hero-cta-group a svg { flex-shrink: 0; }

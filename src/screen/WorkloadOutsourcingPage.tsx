@@ -341,7 +341,7 @@ const WorkloadOutsourcingPage: React.FC = () => {
           >
             <h2 className="service-cta-title">Ready to Outsource Your Accounting Workload?</h2>
             <p className="service-cta-desc">
-              Schedule a confidential 1-on-1 practice strategy session with our senior leadership team. NDA protected, 100% white-label guaranteed.
+              Tell us about your workload, preferred software and review deadlines for a custom quote.
             </p>
             <Link to="/contact" className="service-primary-btn" style={{ padding: "16px 36px", fontSize: "1.05rem" }}>
               <PhoneCall size={20} />

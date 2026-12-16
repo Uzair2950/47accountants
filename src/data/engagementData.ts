@@ -51,44 +51,44 @@ export const engagementData: Record<string, EngagementPageData> = {
   "for-businesses": {
     slug: "for-businesses",
     title: "Full-Service Accounting Built for Growing Businesses",
-    subtitle: "Replace Accounting Stress with Real-Time Clarity & Guaranteed Compliance",
+    subtitle: "Bookkeeping and reporting for international businesses",
     badge: "Direct Business Solutions",
     heroDesc:
-      "Whether you are an ambitious startup, an established SME, or a fast-scaling global brand—47 Accountants handles your day-to-day bookkeeping, VAT, payroll, statutory accounts, and corporate tax. Experience transparent fixed pricing with a dedicated ACCA accountant in your corner.",
+      "Get help reconciling payments, preparing monthly reports and organising payroll. Tell us where your business is registered and where you operate so we can confirm filing support and provide a custom quote.",
     heroImage:
       "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=1200&h=800&fit=crop",
     metrics: [
       {
-        value: "99.9%",
-        label: "HMRC On-Time Filing",
-        desc: "Punctual submissions with zero late-filing penalties guaranteed.",
+        value: "Books",
+        label: "Monthly close",
+        desc: "Reconcile accounts and flag missing records.",
       },
       {
-        value: "2-3 Days",
-        label: "Seamless Onboarding",
-        desc: "Complete hassle-free transition from your existing accountant.",
+        value: "Reports",
+        label: "Financial statements",
+        desc: "Review income, expenses and balances.",
       },
       {
-        value: "30+ Hrs/Mo",
-        label: "Time Saved",
-        desc: "Focus on growing your revenue while experts manage the ledgers.",
+        value: "Filings",
+        label: "Local requirements",
+        desc: "Confirm coverage for each jurisdiction.",
       },
     ],
     pillars: [
       {
         icon: Zap,
         title: "Hassle-Free Accountant Switch",
-        desc: "We contact your previous accountant, request professional clearance, and transfer your data without any operational downtime for your business.",
+        desc: "With your permission, we coordinate records and agree a handover date with your previous accountant.",
       },
       {
         icon: Users2,
         title: "Dedicated Senior Accountant",
-        desc: "No call centers or generic ticketing systems. You get a named, qualified senior accountant who understands your specific industry and goals.",
+        desc: "Agree who will handle your records, respond to questions and review reports.",
       },
       {
         icon: Award,
-        title: "Transparent Fixed Monthly Pricing",
-        desc: "Enjoy agreed-upon monthly fees with zero surprise invoices, hidden setup charges, or unexpected end-of-year billing.",
+        title: "A quote for your workload",
+        desc: "Your quote reflects transaction volume, software, reporting frequency and any catch-up work.",
       },
       {
         icon: ShieldCheck,
@@ -99,13 +99,13 @@ export const engagementData: Record<string, EngagementPageData> = {
     process: [
       {
         step: "01",
-        title: "Discovery & Free Financial Health Check",
-        desc: "We review your current accounting software, tax filings, and ledger structures to pinpoint immediate tax savings and process improvements.",
+        title: "Initial consultation",
+        desc: "We review your current accounting software, tax filings, and ledger structures to identify missing records and agree the work required.",
       },
       {
         step: "02",
         title: "Zero-Downtime Professional Transfer",
-        desc: "Our team handles professional clearance with your previous accountant and migrates your historical data smoothly within 48-72 hours.",
+        desc: "We agree a transition schedule based on the records available.",
       },
       {
         step: "03",
@@ -130,17 +130,17 @@ export const engagementData: Record<string, EngagementPageData> = {
       {
         question: "How difficult is it to switch accountants to 47 Accountants?",
         answer:
-          "It is completely effortless. You simply notify your current accountant that you are moving, and our team handles 100% of the administrative transfer, professional clearance letters, and historic data migration.",
+          "Give us your current reporting dates and accounting software. We can then agree a handover plan with you.",
       },
       {
         question: "Will there be any downtime in my business accounting during the move?",
         answer:
-          "Zero downtime. We maintain your existing software feeds and historical data uninterrupted while taking over ongoing management in the background.",
+          "We check the cutover date, outstanding transactions and bank feeds with you to minimise disruption.",
       },
       {
-        question: "Are your monthly accounting packages customizable?",
+        question: "How do I get a quote?",
         answer:
-          "Yes! Whether you only need year-end accounts and tax returns or full daily bookkeeping, payroll, and fractional CFO advisory, we tailor our fixed monthly package to your exact scope.",
+          "Tell us which services you need, your monthly transaction volume and any deadlines. We will confirm the scope and price before work begins.",
       },
     ],
   },
@@ -148,27 +148,27 @@ export const engagementData: Record<string, EngagementPageData> = {
   "outsource-workload": {
     slug: "outsource-workload",
     title: "White-Label Accounting & Workload Delegation for Firms",
-    subtitle: "Expand Your Practice Capacity & Lower Operational Overhead by Up to 50%",
+    subtitle: "White-label accounting for busy practices",
     badge: "Firms & Practice Delegation",
     heroDesc:
-      "Designed for CPA firms, accountancy practices, tax consultants, and corporate finance teams seeking scalable back-office capacity. Delegate your excess bookkeeping, year-end accounts preparation, tax returns, and payroll overflow to 47 Accountants under strict 100% white-label confidentiality.",
+      "Delegate bookkeeping, payroll preparation and year-end working papers to a remote team. Your firm keeps the client relationship and final approval. Share your file volumes and deadlines for a tailored quote.",
     heroImage:
       "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1200&h=800&fit=crop",
     metrics: [
       {
-        value: "50%",
-        label: "Cost Savings",
-        desc: "Cut operational overhead vs hiring internal full-time staff.",
+        value: "Scope",
+        label: "Work allocation",
+        desc: "Choose the files and tasks you want to delegate.",
       },
       {
-        value: "24-48 Hrs",
-        label: "Fast Turnaround",
-        desc: "Punctual file delivery to meet client statutory deadlines.",
+        value: "Review",
+        label: "Quality checks",
+        desc: "Agree the checklist and turnaround for each file.",
       },
       {
-        value: "100%",
-        label: "White-Label Confidentiality",
-        desc: "Strict non-disclosure agreements & zero direct client contact.",
+        value: "Handover",
+        label: "Your brand",
+        desc: "Keep client communications with your firm.",
       },
     ],
     pillars: [
@@ -184,8 +184,8 @@ export const engagementData: Record<string, EngagementPageData> = {
       },
       {
         icon: Sparkles,
-        title: "ACCA & CPA Qualified Pool",
-        desc: "Access senior, experienced accountants trained in UK FRS 102/105 GAAP, US GAAP, HMRC compliance, and international reporting standards.",
+        title: "Xero and QuickBooks support",
+        desc: "Our team holds certifications in Xero and QuickBooks. We agree the file structure and review checklist with your practice.",
       },
       {
         icon: FileCheck,
@@ -197,17 +197,17 @@ export const engagementData: Record<string, EngagementPageData> = {
       {
         step: "01",
         title: "Partnership Agreement & NDA Sign-Off",
-        desc: "We establish a binding non-disclosure, non-compete, and service level agreement (SLA) to guarantee total data privacy and brand protection.",
+        desc: "Agree confidentiality terms, turnaround times and approval responsibilities before sharing client information.",
       },
       {
         step: "02",
         title: "Workload Allocation & Workflow Integration",
-        desc: "Send us raw client files, software logins (Xero, QuickBooks, Drake, CCH), or paper workpapers via secure cloud drives or dedicated partner portals.",
+        desc: "Invite named team members through your accounting platform with access limited to the agreed tasks. Keep passwords private.",
       },
       {
         step: "03",
         title: "Execution & Senior Manager Audit",
-        desc: "Our qualified accounting team prepares complete working paper files, tax computations, and reconciliations with a rigorous internal quality review.",
+        desc: "We prepare working papers and reconciliations against your checklist and flag unresolved queries.",
       },
       {
         step: "04",
@@ -227,17 +227,17 @@ export const engagementData: Record<string, EngagementPageData> = {
       {
         question: "Will 47 Accountants ever contact our clients directly?",
         answer:
-          "Never. We operate as a 100% white-label back-office extension of your practice. All communication takes place strictly between our senior team and your firm's managers.",
+          "Your team manages client communication. We route questions and working papers to your designated reviewer.",
       },
       {
         question: "How do you handle data security and GDPR compliance for partner firms?",
         answer:
-          "We enforce enterprise-grade 256-bit encryption, strict access controls, multi-factor authentication, and full GDPR compliance. Your partner files and client records are stored on isolated, encrypted enterprise servers.",
+          "Before sharing records, agree the approved systems, individual permissions, storage locations and retention requirements with our team.",
       },
       {
         question: "Can we use 47 Accountants on a project-by-project or seasonal basis?",
         answer:
-          "Yes! We offer flexible engagement models: pay-per-job for seasonal overflow (e.g. self-assessment season), fixed monthly FTE arrangements, or hourly batch delegation.",
+          "Yes. Tell us the number of files, tasks and deadlines for the project and we will prepare a custom quote.",
       },
     ],
   },
