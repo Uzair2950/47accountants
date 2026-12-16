@@ -1,3 +1,5 @@
+import { guideDate, guides } from "./guides";
+import badge from "../assets/image/LogoBadge.webp";
 import teamMember1 from "../assets/image/team/teamMember1.webp";
 import teamMember2 from "../assets/image/team/teamMember2-optimized.webp";
 import teamMember3 from "../assets/image/team/teamMember3-optimized.webp";
@@ -31,10 +33,13 @@ export interface BlogPost {
   keywords: string[];
   image: string;
   featured?: boolean;
+  service?: string;
+  template?: string;
 }
 
 export const BLOG_CATEGORIES = [
   "All",
+  "E-commerce Accounting",
   "Managed Bookkeeping",
   "Global Tax 2026",
   "International Compliance",
@@ -346,7 +351,18 @@ export const ORIGINAL_BLOG_POSTS: BlogPost[] = BASE_TOPICS.map((topic, index) =>
   featured: index === 3,
 }));
 
+const practicalGuides: BlogPost[] = guides.map(guide => ({
+  ...guide,
+  id: guide.slug,
+  date: "16 December 2026",
+  publishedAt: guideDate,
+  modifiedAt: guideDate,
+  readTime: Math.ceil([guide.intro, ...guide.sections.map(section => section.body)].join(" ").split(/\s+/).length / 200) + " min read",
+  author: { name: "47 Accountants", role: "Editorial team", avatar: badge },
+}));
+
 export const ALL_BLOG_POSTS: BlogPost[] = [
+  ...practicalGuides,
   FEATURED_OUTSOURCED_BOOKKEEPING_BLOG,
   ...ORIGINAL_BLOG_POSTS,
 ];

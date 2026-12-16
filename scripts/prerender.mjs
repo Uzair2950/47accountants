@@ -80,6 +80,7 @@ const screenNames = {
 function pageTemplate(route) {
   const name = screenNames[route] ??
     (route.startsWith("/services/") ? "ServiceDetailPage" :
+      route.startsWith("/team/") ? "TeamProfile" :
       route.startsWith("/blog/") ? "BlogDetail" :
         route.slice(1).replace(/(^|-)([a-z])/g, (_, prefix, letter) => letter.toUpperCase()));
   const styles = new Set();

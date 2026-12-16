@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { Route, Routes, StaticRouter } from "react-router";
+import TeamProfile from "./screen/TeamProfile";
 import About from "./screen/About";
 import Blog from "./screen/Blog";
 import BlogDetail from "./screen/BlogDetail";
@@ -27,6 +28,7 @@ const ServerApp = ({ location }: ServerAppProps) => (
     <Suspense fallback={null}>
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/team/:memberId" element={<TeamProfile />} />
         <Route path="/about" element={<About />} />
         <Route path="/services" element={<Services />} />
         <Route path="/services/:serviceSlug" element={<ServiceDetailPage />} />

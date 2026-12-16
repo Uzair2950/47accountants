@@ -771,6 +771,8 @@
 
 .worked-example a { color: var(--text-primary); text-underline-offset: 4px; }
 .worked-example h3 { margin: 22px 0 6px; font-size: 1.15rem; }
+.report-card[id] { scroll-margin-top: 110px; }
+.specialist-links > p { line-height: 1.65; color: var(--text-secondary); margin: 12px 0 24px; }
 .report-card { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .report-card a[download] { flex: 1; grid-template-rows: auto 1fr auto; }
 .report-card a[download] > span:last-child { grid-column: 1 / -1; color: var(--text-primary); }

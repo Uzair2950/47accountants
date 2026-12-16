@@ -21,6 +21,7 @@ assert.equal(pages.size, urls.length, "Duplicate sitemap entries");
 if (live) assert.deepEqual(urls, locations(await local("/sitemap.xml")), "Deployed sitemap differs from build");
 assert.ok((await get("/robots.txt")).includes("Sitemap: " + origin + "/sitemap.xml"));
 
+const portraits = new Set();
 const samples = new Set();
 const titles = new Set();
 const linked = new Set();
@@ -83,16 +84,26 @@ for (const url of urls) {
   assert.ok(blocks.length, "Missing structured data " + url);
   for (const [, json] of blocks) {
     const schema = JSON.parse(json, (_, value) => {
-      if (typeof value === "string" && value.startsWith(origin)) verifyLink(value, url);
+      if (typeof value === "string" && value.startsWith(origin)) {
+        const path = value.slice(origin.length);
+        if (/^\/assets\/teamMember[\w-]+\.webp$/.test(path)) portraits.add(path);
+        else verifyLink(value, url);
+      }
       return value;
     });
     if (schema["@id"]) anchors.add(schema["@id"]);
     if (schema["@type"] === "BreadcrumbList") assert.equal(schema.itemListElement.at(-1).item, url);
+    if (schema["@type"] === "ProfilePage") {
+      assert.equal(schema.mainEntity.url, url);
+      assert.ok(html.includes(schema.mainEntity.name));
+    }
     if (schema["@type"] === "BlogPosting") assert.equal(schema.mainEntityOfPage, url);
     if (schema["@type"] === "Service") assert.equal(schema.url, url);
   }
 }
-assert.equal(samples.size, 3, "Expected three sample report downloads");
+assert.equal(portraits.size, 6, "Expected six distinct team portraits");
+for (const path of portraits) assert.ok((await get(path)).startsWith("RIFF"), "Invalid portrait " + path);
+assert.equal(samples.size, 6, "Expected three sample reports and three fillable worksheets");
 for (const page of pages) assert.ok(linked.has(page), "Orphan page " + page);
 for (const fragment of fragments) assert.ok(anchors.has(fragment), "Missing anchor " + fragment);
 const rules = await local("/_redirects");

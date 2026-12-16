@@ -5,6 +5,12 @@ import NavBar from "../component/common/Navbar";
 import Link from "../component/common/PageLink";
 import "../css/services/service-page.css";
 
+const templates = [
+  {file: "monthly-close", title: "Monthly close checklist", description: "Assign eight review steps and record missing evidence for each reporting period.", guide: "catch-up-bookkeeping-six-months", label: "Plan a catch-up"},
+  {file: "practice-review", title: "Client file handover", description: "Set a deadline and track the work your practice needs to complete before sign-off.", guide: "year-end-accounts-outsourcing-checklist", label: "Prepare for year-end"},
+  {file: "payout-check", title: "Payout reconciliation", description: "Compare a settlement with the bank deposit, including refunds, fees and reserves. Calculate totals manually.", guide: "amazon-settlement-reserve-reconciliation", label: "Reconcile reserves"},
+];
+
 const reports = [
   {
     file: "monthly-management", title: "Monthly management report",
@@ -46,6 +52,22 @@ export default function Resources() {
                   <span>Download PDF</span>
                 </a>
                 <Link to={report.path}>{report.label} →</Link>
+              </article>
+            ))}
+          </div>
+        </section>
+        <section className="specialist-links related-services" aria-label="Editable templates">
+          <h2>Fillable accounting templates</h2>
+          <p>Download a blank PDF, fill it in with a PDF reader and save a local copy. Use reference numbers in place of personal details.</p>
+          <div className="related-services-grid">
+            {templates.map(item => (
+              <article key={item.file} id={item.file} className="report-card">
+                <a href={"/samples/" + item.file + ".pdf"} download>
+                  <span>{item.title}</span><Download size={19} aria-hidden="true" />
+                  <small>{item.description}</small>
+                  <span>Download fillable PDF</span>
+                </a>
+                <Link to={"/blog/" + item.guide}>{item.label} →</Link>
               </article>
             ))}
           </div>

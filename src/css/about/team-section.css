@@ -156,3 +156,4 @@
   font-weight: 600;
   margin: 0;
 }
+.team-profile-link { display: inline-block; margin-top: 12px; font-size: .9rem; color: var(--text-primary); text-underline-offset: 4px; }

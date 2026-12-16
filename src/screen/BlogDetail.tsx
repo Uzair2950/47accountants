@@ -1,3 +1,4 @@
+import { team } from "../data/team";
 import React, { useEffect } from "react";
 import Link from "../component/common/PageLink";
 import { useParams } from "react-router-dom";
@@ -42,6 +43,7 @@ const BlogDetail: React.FC = () => {
     );
   }
 
+  const member = team.find(person => person.name === post.author.name);
   const relatedPosts = [
     ...ALL_BLOG_POSTS.filter(
       (item) => item.slug !== post.slug && item.category === post.category,
@@ -98,6 +100,7 @@ const BlogDetail: React.FC = () => {
                     <Link to="/about" className="author-detail-name">
                       {post.author.name}
                     </Link>
+                    {member && <Link to={"/team/" + member.id} className="author-detail-role">View author profile →</Link>}
                     <span className="author-detail-role">{post.author.role}</span>
                   </div>
                 </div>
@@ -154,6 +157,12 @@ const BlogDetail: React.FC = () => {
                 </div>
               ))}
 
+              {post.service && (
+                <div className="blog-section-block">
+                  <h2 className="blog-section-heading">Put this into practice</h2>
+                  <p className="blog-section-body">The figures here are illustrative. <Link to={"/resources#" + post.template}>Download the fillable template</Link> or <Link to={post.service === "outsource-workload" ? "/solutions/outsource-workload" : "/services/" + post.service}>explore the related service</Link>. <Link to="/editorial-policy">Editorial policy</Link></p>
+                </div>
+              )}
               {/* Key Takeaways Box */}
               <div className="key-takeaways-box">
                 <div className="key-takeaways-header">

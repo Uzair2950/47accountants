@@ -61,6 +61,10 @@ const NavBar: React.FC = () => {
     setSolutionsDropdownOpen(false);
     setMobileServicesOpen(false);
     setMobileSolutionsOpen(false);
+    if (pathname === "/resources" && location.hash) {
+      const card = document.getElementById(location.hash.slice(1));
+      if (card) return card.scrollIntoView({ block: "start", behavior: "instant" });
+    }
     if (location.hash !== "#booking-section") window.scrollTo({ top: 0, behavior: "smooth" });
   }, [pathname, location.hash]);
 

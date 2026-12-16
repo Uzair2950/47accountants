@@ -1,3 +1,4 @@
+import { guides } from "../../data/guides";
 import { BLOG_SEO_ITEMS } from "../../lib/seo";
 import Link from "./PageLink";
 
@@ -24,6 +25,9 @@ export default function RelatedGuide({ service }: { service: string }) {
   return (
     <aside className="related-guide">
       Related reading · <Link to={`/blog/${guide.slug}`}>{guide.title}</Link>
+      {guides.filter(item => item.service === service).map(item => (
+        <p key={item.slug}><Link to={"/blog/" + item.slug}>{item.title}</Link></p>
+      ))}
       <p><Link to="/resources">View sample reports and handovers</Link></p>
     </aside>
   );

@@ -4,6 +4,7 @@ import AnalyticsConsent from "./component/common/AnalyticsConsent";
 import SeoManager from "./component/common/SeoManager";
 
 const Home = lazy(() => import("./screen/Home"));
+const TeamProfile = lazy(() => import("./screen/TeamProfile"));
 const About = lazy(() => import("./screen/About"));
 const Services = lazy(() => import("./screen/Services"));
 const ServiceDetailPage = lazy(() => import("./screen/ServiceDetailPage"));
@@ -45,6 +46,7 @@ const App: React.FC = () => {
       <Suspense fallback={routeFallback}>
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/team/:memberId" element={<TeamProfile />} />
           <Route path="/about" element={<About />} />
           <Route path="/services" element={<Services />} />
           <Route path="/services/:serviceSlug" element={<ServiceDetailPage />} />

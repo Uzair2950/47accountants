@@ -1,3 +1,5 @@
+import { guideDate, guides } from "../data/guides";
+import { team } from "../data/team";
 import { specialistServices } from "../data/specialistServices";
 import { pagePath } from "./pagePath";
 
@@ -39,7 +41,7 @@ export const SERVICE_SEO_ITEMS: ServiceSeoItem[] = [
   { slug: "company-secretarial", title: "Company Secretarial", description: "Confirmation statements, share transfers, director changes and company incorporation support.", image: "https://images.unsplash.com/photo-1507209696998-3c532be9b2b5?w=1200&h=800&fit=crop" },
 ];
 
-export const BLOG_SEO_ITEMS: BlogSeoItem[] = [
+const originalArticles: BlogSeoItem[] = [
   {
     slug: "beyond-cost-cutting-why-global-businesses-are-re-thinking-outsourced-bookkeeping",
     title: "Beyond Cost Cutting: Why Global Businesses Are Re-Thinking Outsourced Bookkeeping",
@@ -117,6 +119,18 @@ export const BLOG_SEO_ITEMS: BlogSeoItem[] = [
     publishedAt: "2026-07-07",
     modifiedAt: "2026-07-07",
   },
+];
+
+export const BLOG_SEO_ITEMS: BlogSeoItem[] = [
+  ...originalArticles,
+  ...guides.map(({slug, title, category, image, excerpt}) => ({
+    slug, title, category, image,
+    seoTitle: title + " | " + SITE_NAME,
+    description: excerpt,
+    author: SITE_NAME,
+    publishedAt: guideDate,
+    modifiedAt: guideDate,
+  })),
 ];
 
 export interface SeoDescriptor {
@@ -199,7 +213,7 @@ const staticPages: Record<
   },
   "/resources": {
     title: "Sample Accounting Reports & Reconciliations | 47 Accountants",
-    description: "Download free sample PDFs for monthly management accounts, online store payout reconciliation and outsourced bookkeeping handovers for accounting firms.",
+    description: "Download sample reports and fillable PDF templates for monthly bookkeeping, store payout reconciliation and client file handovers for accounting firms.",
   },
   "/quote": {
     title: "Request a Custom Accounting Quote | 47 Accountants",
@@ -284,6 +298,22 @@ const baseDescriptor = (
 export const getSeoForPath = (pathname: string): SeoDescriptor => {
   const path = normalisePath(pathname);
   const staticPage = staticPages[path];
+
+  const member = team.find(person => path === "/team/" + person.id);
+  if (member) {
+    const image = new URL(member.image, SITE_URL).href;
+    const seo = baseDescriptor(path, member.name + " | " + member.role + " | " + SITE_NAME,
+      "Meet " + member.name + ", " + member.role + " at 47 Accountants. Explore published articles, related services and ways to contact our global team.", image);
+    seo.structuredData.push(
+      breadcrumbSchema([{name: "Home", path: "/"}, {name: "About", path: "/about"}, {name: member.name, path}]),
+      {
+        "@context": "https://schema.org", "@type": "ProfilePage", url: seo.canonical,
+        mainEntity: { "@type": "Person", name: member.name, jobTitle: member.role, image,
+          url: seo.canonical, worksFor: ORGANIZATION_SCHEMA },
+      },
+    );
+    return seo;
+  }
 
   if (staticPage) {
     const seo = baseDescriptor(
@@ -393,10 +423,10 @@ export const getSeoForPath = (pathname: string): SeoDescriptor => {
           dateModified: post.modifiedAt,
           mainEntityOfPage: seo.canonical,
           inLanguage: "en",
-          author: {
+          author: post.author === SITE_NAME ? ORGANIZATION_SCHEMA : {
             "@type": "Person",
             name: post.author,
-            url: `${SITE_URL}/about/#${personSlug(post.author)}`,
+            url: absoluteUrl("/team/" + personSlug(post.author)),
           },
           publisher: {
             "@type": "Organization",
@@ -422,6 +452,7 @@ export const getSeoForPath = (pathname: string): SeoDescriptor => {
 
 export const PUBLIC_ROUTES: PublicRoute[] = [
   { path: "/", priority: 1, changeFrequency: "weekly" },
+  ...team.map(person => ({path: "/team/" + person.id, priority: 0.5, changeFrequency: "monthly" as const})),
   { path: "/about", priority: 0.7, changeFrequency: "monthly" },
   { path: "/services", priority: 0.9, changeFrequency: "monthly" },
   ...SERVICE_SEO_ITEMS.map((service) => ({
@@ -461,7 +492,7 @@ const LEGACY_VARIATIONS = [
   "Leadership & Growth Edition",
 ] as const;
 
-const ORIGINAL_BLOG_SEO_ITEMS = BLOG_SEO_ITEMS.slice(1);
+const ORIGINAL_BLOG_SEO_ITEMS = originalArticles.slice(1);
 
 export const LEGACY_BLOG_REDIRECTS = Array.from({ length: 94 }, (_, offset) => {
   const index = offset + 7;

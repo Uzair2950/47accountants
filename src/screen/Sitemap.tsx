@@ -1,3 +1,4 @@
+import { team } from "../data/team";
 import React from "react";
 import Link from "../component/common/PageLink";
 import NavBar from "../component/common/Navbar";
@@ -53,6 +54,12 @@ const Sitemap: React.FC = () => (
           </ul>
         </section>
 
+        <section>
+          <h2>Team profiles</h2>
+          <ul className="sitemap-link-grid">
+            {team.map(person => <li key={person.id}><Link to={"/team/" + person.id}>{person.name}</Link></li>)}
+          </ul>
+        </section>
         <section>
           <h2>Articles</h2>
           <ul className="sitemap-article-list">

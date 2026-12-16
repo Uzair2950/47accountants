@@ -1,0 +1,27 @@
+.profile-intro {
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
+  margin-top: 32px;
+}
+.profile-intro img {
+  width: min(240px, 40vw);
+  aspect-ratio: 240 / 285;
+  height: auto;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 20px;
+  border: 1px solid var(--border-gold);
+}
+.profile-intro h1 { font-size: clamp(2rem, 4.2vw, 3.4rem); line-height: 1.12; overflow-wrap: anywhere; }
+.profile-article {
+  margin: 16px 0;
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-gold);
+}
+.profile-article a { font-weight: 700; }
+@media (max-width: 650px) {
+  .profile-intro { flex-direction: column; text-align: center; }
+}
