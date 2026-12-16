@@ -731,3 +731,40 @@
     justify-content: center;
   }
 }
+
+.specialist-links.related-services {
+  max-width: 1100px;
+  width: 90%;
+  margin: 32px auto 70px;
+}
+.worked-example {
+  min-width: 0;
+  text-align: left;
+  padding: clamp(20px, 3.5vw, 42px);
+  border: 1px solid var(--border-gold);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border-radius: 24px;
+  box-shadow: var(--shadow-card);
+}
+.worked-example h2 {
+  margin: 14px 0 20px;
+  font-size: clamp(1.4rem, 2vw, 1.8rem);
+  line-height: 1.25;
+}
+.worked-example dl { margin: 0 0 16px; }
+.worked-example dl > div {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.worked-example dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.worked-example dl > div:last-child { color: var(--color-gold-primary); font-weight: 700; }
+.worked-example p { color: var(--text-secondary); line-height: 1.65; }
+.handover-example { max-width: 1000px; margin: 0 auto; width: 90%; }
+.handover-example h3 { margin: 22px 0 6px; font-size: 1.15rem; }
+.handover-example a { color: var(--text-primary); text-underline-offset: 4px; }
+.service-hero-container > div { min-width: 0; }
+.service-hero-title, .service-section-title, .solutions-hero-title { overflow-wrap: anywhere; }

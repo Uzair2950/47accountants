@@ -1,3 +1,4 @@
+import { specialistServices } from "../data/specialistServices";
 import React from "react";
 import { ArrowRight } from "lucide-react";
 import Link from "../component/common/PageLink";
@@ -21,11 +22,22 @@ const Services: React.FC = () => {
               Choose focused support for day-to-day finance operations, statutory
               compliance, team administration and strategic decision-making.
             </p>
-            <Link to="/contact" className="service-primary-btn">
-              Discuss your requirements <ArrowRight size={18} />
+            <Link to="/quote" className="service-primary-btn">
+              Get a custom quote <ArrowRight size={18} />
             </Link>
           </div>
         </header>
+        <section className="specialist-links related-services" aria-labelledby="specialist-heading">
+          <h2 id="specialist-heading">Bookkeeping by platform and sales channel</h2>
+          <div className="related-services-grid">
+            {Object.values(specialistServices).map(service => (
+              <Link key={service.slug} to={`/services/${service.slug}`}>
+                <span>{service.title}</span><ArrowRight size={17} aria-hidden="true" />
+                <small>{service.shortDesc}</small>
+              </Link>
+            ))}
+          </div>
+        </section>
         <ServicesOverview />
       </main>
       <Footer />

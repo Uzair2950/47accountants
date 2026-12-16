@@ -56,11 +56,11 @@ const WorkloadOutsourcingPage: React.FC = () => {
   return (
     <div className="solutions-page">
       <NavBar />
-      <div className="page-breadcrumb-container solutions-breadcrumbs">
+      <div className="page-breadcrumb-container">
         <Breadcrumbs
           items={[
             { label: "Solutions" },
-            { label: "Workload Outsourcing" },
+            { label: "White-Label Accounting" },
           ]}
         />
       </div>
@@ -82,8 +82,8 @@ const WorkloadOutsourcingPage: React.FC = () => {
             </div>
 
             <h1 className="solutions-hero-title">
-              White-Label Accounting &{" "}
-              <span className="solutions-gradient-text">Workload Delegation</span>
+              White-Label Accounting{" "}
+              <span className="solutions-gradient-text">for Accounting Firms</span>
             </h1>
 
             <p className="solutions-hero-subtitle">{data.subtitle}</p>
@@ -91,12 +91,12 @@ const WorkloadOutsourcingPage: React.FC = () => {
             <p className="solutions-hero-desc">{data.heroDesc}</p>
 
             <div className="solutions-hero-actions">
-              <Link to="/contact" className="service-primary-btn">
-                <span>Discuss Partner Delegation</span>
+              <Link to="/quote?audience=firm&service=outsourcing" className="service-primary-btn">
+                <span>Get a Practice Quote</span>
                 <ArrowRight size={18} />
               </Link>
               <a href="#delegation-scope" className="service-secondary-btn">
-                <span>Delegable Workload</span>
+                <span>Explore the Work</span>
                 <ChevronDown size={18} />
               </a>
             </div>
@@ -104,7 +104,7 @@ const WorkloadOutsourcingPage: React.FC = () => {
 
           <motion.div
             className="solutions-hero-image-wrapper"
-            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.2 }}
           >
@@ -152,9 +152,9 @@ const WorkloadOutsourcingPage: React.FC = () => {
             transition={{ duration: 0.5 }}
           >
             <span className="service-section-badge">Practice Capacity Extension</span>
-            <h2 className="service-section-title">Why CPA Practices Delegate to Us</h2>
+            <h2 className="service-section-title">How we work with your practice</h2>
             <p className="service-section-subtitle">
-              We act as a seamless white-label back-office team, allowing your firm to take on more clients without increasing fixed payroll costs.
+              Agree responsibilities, communication channels and review steps for each client file.
             </p>
           </motion.div>
 
@@ -214,6 +214,18 @@ const WorkloadOutsourcingPage: React.FC = () => {
             ))}
           </div>
         </div>
+      </section>
+
+      <section className="worked-example handover-example">
+        <span className="service-section-badge">Sample handover</span>
+        <h2>What your reviewer receives at month-end</h2>
+        <p>Imagine a retailer with two bank accounts and a missing invoice. Here’s how a white-label bookkeeping handover could work.</p>
+        <h3>01 · Your practice sets the scope</h3>
+        <p>You share the reporting period, deadline, time zone and review checklist. We agree access for each preparer and whether the file is in <Link to="/services/xero-bookkeeping">Xero</Link> or <Link to="/services/quickbooks-bookkeeping">QuickBooks Online</Link>.</p>
+        <h3>02 · We prepare the file</h3>
+        <p>We return both reconciliations, a draft trial balance and a query log. The missing invoice is flagged with the transaction date, supplier and amount for your team to resolve.</p>
+        <h3>03 · You retain final approval</h3>
+        <p>Your reviewer handles the client question. We update the file once evidence arrives. Your firm controls final sign-off, filing and communication with the client.</p>
       </section>
 
       {/* ---------------- 4-Step Delegation Workflow ---------------- */}

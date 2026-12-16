@@ -148,8 +148,8 @@ export const engagementData: Record<string, EngagementPageData> = {
   "outsource-workload": {
     slug: "outsource-workload",
     title: "White-Label Accounting & Workload Delegation for Firms",
-    subtitle: "White-label accounting for busy practices",
-    badge: "Firms & Practice Delegation",
+    subtitle: "Remote bookkeeping and year-end support across time zones",
+    badge: "For accounting practices",
     heroDesc:
       "Delegate bookkeeping, payroll preparation and year-end working papers to a remote team. Your firm keeps the client relationship and final approval. Share your file volumes and deadlines for a tailored quote.",
     heroImage:
@@ -174,13 +174,13 @@ export const engagementData: Record<string, EngagementPageData> = {
     pillars: [
       {
         icon: Lock,
-        title: "Strict White-Label & NDA Protection",
-        desc: "We work strictly behind the scenes under your firm's brand. We sign binding non-disclosure & non-compete agreements—we never contact your clients.",
+        title: "Client relationships",
+        desc: "Your practice manages all client communication. We agree confidentiality terms and named contacts before receiving files.",
       },
       {
         icon: TrendingUp,
-        title: "Elastic Seasonal Capacity",
-        desc: "Scale your capacity seamlessly during tax season (Jan/Jan-Apr peak) without taking on permanent salary liabilities during slower quarters.",
+        title: "Seasonal capacity",
+        desc: "Delegate a backlog, cover a busy filing season or arrange recurring monthly support.",
       },
       {
         icon: Sparkles,
@@ -189,8 +189,8 @@ export const engagementData: Record<string, EngagementPageData> = {
       },
       {
         icon: FileCheck,
-        title: "2-Tier Quality Control Review",
-        desc: "Every completed tax computation, ledger reconciliation, and statutory account pack undergoes a thorough senior manager audit before delivery back to your practice.",
+        title: "File review",
+        desc: "We review working papers against your checklist and identify unresolved questions before your team signs off.",
       },
     ],
     process: [
@@ -206,7 +206,7 @@ export const engagementData: Record<string, EngagementPageData> = {
       },
       {
         step: "03",
-        title: "Execution & Senior Manager Audit",
+        title: "Preparation and review",
         desc: "We prepare working papers and reconciliations against your checklist and flag unresolved queries.",
       },
       {
@@ -216,14 +216,22 @@ export const engagementData: Record<string, EngagementPageData> = {
       },
     ],
     capabilities: [
-      "White-Label Year-End Statutory Accounts & Tax Prep (CT600 / 1120)",
+      "Year-end working papers and draft tax schedules",
       "Ongoing & Historic Catch-Up Bookkeeping Delegation",
-      "VAT Return Reconciliations & MTD Submissions",
-      "Payroll & Pension Auto-Enrolment Back-Office Processing",
+      "VAT and GST reconciliation support",
+      "Payroll schedules and pension reconciliation",
       "Management Accounts & Custom Financial Dashboards",
       "Audit Support Workpaper Preparation & Asset Schedules",
     ],
     faqs: [
+      {
+        question: "Can offshore accounting support fit our time zone?",
+        answer: "Tell us your review hours, deadlines and preferred communication channel. We agree handover times and escalation contacts before the engagement begins.",
+      },
+      {
+        question: "How is white-label bookkeeping quoted?",
+        answer: "We consider the number and complexity of client files, accounting software, reporting frequency and turnaround. A summary is enough for your first enquiry. Please leave out client names and records.",
+      },
       {
         question: "Will 47 Accountants ever contact our clients directly?",
         answer:

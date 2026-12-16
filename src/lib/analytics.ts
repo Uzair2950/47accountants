@@ -1,4 +1,5 @@
 export type ConversionName =
+  | "quote_request"
   | "contact_message"
   | "consultation_request"
   | "newsletter_subscription"

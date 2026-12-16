@@ -9,6 +9,8 @@ import {
   Sun,
   Moon,
   ChevronDown,
+  Calculator,
+  ShoppingBag,
   BookOpen,
   Users,
   Shield,
@@ -95,6 +97,24 @@ const NavBar: React.FC = () => {
       desc: "Real-time ledgers & reconciliations",
     },
     {
+      name: "Xero Bookkeeping",
+      path: "/services/xero-bookkeeping",
+      icon: BookOpen,
+      desc: "Bank feeds and monthly close",
+    },
+    {
+      name: "QuickBooks Bookkeeping",
+      path: "/services/quickbooks-bookkeeping",
+      icon: Calculator,
+      desc: "Online file cleanup and reports",
+    },
+    {
+      name: "E-commerce Accounting",
+      path: "/services/ecommerce-accounting",
+      icon: ShoppingBag,
+      desc: "Sales, fees and payouts",
+    },
+    {
       name: "Tax & Compliance",
       path: "/services/tax-compliance",
       icon: Shield,
@@ -134,13 +154,18 @@ const NavBar: React.FC = () => {
       desc: "Accounting, tax & advisory for growing companies",
     },
     {
-      name: "Workload Outsourcing",
+      name: "White-Label Accounting",
       path: "/solutions/outsource-workload",
       icon: Layers,
-      desc: "White-label accounting & capacity for CPA practices",
+      desc: "White-label accounting & capacity for accounting firms",
     },
   ];
 
+  const quotePath = pathname === "/solutions/outsource-workload"
+    ? "/quote?audience=firm&service=outsourcing"
+    : pathname.startsWith("/services/")
+      ? "/quote?service=" + encodeURIComponent(pathname.slice("/services/".length))
+      : "/quote";
   const isServicesActive = pathname.startsWith("/services");
   const isSolutionsActive = pathname.startsWith("/solutions");
 
@@ -402,8 +427,8 @@ const NavBar: React.FC = () => {
           </motion.button>
 
           <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-            <Link to="/contact" className="nav-cta-button">
-              <span>Book Consultation</span>
+            <Link to={quotePath} className="nav-cta-button">
+              <span>Get a Custom Quote</span>
               <ArrowRight size={18} />
             </Link>
           </motion.div>
@@ -587,8 +612,8 @@ const NavBar: React.FC = () => {
                 variants={linkVariants}
                 className="mobile-cta-wrapper"
               >
-                <Link to="/contact" className="mobile-cta-button">
-                  <span>Book Consultation</span>
+                <Link to={quotePath} className="mobile-cta-button">
+                  <span>Get a Custom Quote</span>
                   <ArrowRight size={18} />
                 </Link>
               </motion.div>

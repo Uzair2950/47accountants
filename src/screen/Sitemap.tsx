@@ -11,6 +11,7 @@ const primaryLinks = [
   ["About", "/about"],
   ["Services", "/services"],
   ["Industries", "/industries"],
+  ["Request a custom quote", "/quote"],
   ["Contact", "/contact"],
   ["For Businesses", "/solutions/for-businesses"],
   ["Workload Outsourcing", "/solutions/outsource-workload"],

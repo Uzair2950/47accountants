@@ -58,7 +58,7 @@ export const industriesData: IndustryData[] = [
       label: "Match marketplace deposits to sales, fees and refunds",
     },
     recommendedServices: [
-      { name: "Managed Bookkeeping", path: "/services/bookkeeping" },
+      { name: "E-commerce Accounting", path: "/services/ecommerce-accounting" },
       { name: "VAT Services", path: "/services/vat-services" },
     ],
   },

@@ -97,7 +97,11 @@ const Footer: React.FC = () => {
     ],
     solutions: [
       { name: "For Businesses", path: "/solutions/for-businesses" },
-      { name: "Workload Outsourcing", path: "/solutions/outsource-workload" },
+      { name: "White-Label Accounting", path: "/solutions/outsource-workload" },
+      { name: "Xero Bookkeeping", path: "/services/xero-bookkeeping" },
+      { name: "QuickBooks Bookkeeping", path: "/services/quickbooks-bookkeeping" },
+      { name: "E-commerce Accounting", path: "/services/ecommerce-accounting" },
+      { name: "Get a Custom Quote", path: "/quote" },
     ],
     legal: [
       { name: "Privacy Policy", path: "/privacy" },

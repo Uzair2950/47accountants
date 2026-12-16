@@ -2,6 +2,9 @@ import { BLOG_SEO_ITEMS } from "../../lib/seo";
 import Link from "./PageLink";
 
 const topics: Record<string, string> = {
+  "xero-bookkeeping": "Managed Bookkeeping",
+  "quickbooks-bookkeeping": "Managed Bookkeeping",
+  "ecommerce-accounting": "VAT & GST",
   bookkeeping: "Managed Bookkeeping",
   "tax-compliance": "Corporate Tax",
   "business-advisory": "Audit & Advisory",

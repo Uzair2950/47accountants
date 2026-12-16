@@ -9,6 +9,7 @@ const ServiceDetailPage = lazy(() => import("./screen/ServiceDetailPage"));
 const Industries = lazy(() => import("./screen/Industries"));
 const ForBusinessesPage = lazy(() => import("./screen/ForBusinessesPage"));
 const WorkloadOutsourcingPage = lazy(() => import("./screen/WorkloadOutsourcingPage"));
+const Quote = lazy(() => import("./screen/Quote"));
 const Contact = lazy(() => import("./screen/Contact"));
 const Blog = lazy(() => import("./screen/Blog"));
 const BlogDetail = lazy(() => import("./screen/BlogDetail"));
@@ -47,6 +48,7 @@ const App: React.FC = () => {
           <Route path="/industries" element={<Industries />} />
           <Route path="/solutions/for-businesses" element={<ForBusinessesPage />} />
           <Route path="/solutions/outsource-workload" element={<WorkloadOutsourcingPage />} />
+          <Route path="/quote" element={<Quote />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:slug" element={<BlogDetail />} />

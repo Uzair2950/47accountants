@@ -90,8 +90,8 @@ const ForBusinessesPage: React.FC = () => {
             <p className="solutions-hero-desc">{data.heroDesc}</p>
 
             <div className="solutions-hero-actions">
-              <Link to="/contact" className="service-primary-btn">
-                <span>Book Free Consultation</span>
+              <Link to="/quote?audience=business" className="service-primary-btn">
+                <span>Get a Custom Quote</span>
                 <ArrowRight size={18} />
               </Link>
               <a href="#why-us" className="service-secondary-btn">

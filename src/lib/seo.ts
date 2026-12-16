@@ -1,3 +1,4 @@
+import { specialistServices } from "../data/specialistServices";
 import { pagePath } from "./pagePath";
 
 export const SITE_NAME = "47 Accountants";
@@ -26,7 +27,10 @@ interface BlogSeoItem {
   modifiedAt: string;
 }
 
-const SERVICE_SEO_ITEMS: ServiceSeoItem[] = [
+export const SERVICE_SEO_ITEMS: ServiceSeoItem[] = [
+  ...Object.values(specialistServices).map(({ slug, title, shortDesc, heroImage }) => ({
+    slug, title, description: shortDesc, image: heroImage,
+  })),
   { slug: "bookkeeping", title: "Managed Bookkeeping", description: "Accurate ledgers, automated bank reconciliations and trial-balance ready books.", image: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=1200&h=800&fit=crop" },
   { slug: "tax-compliance", title: "Tax & Compliance", description: "Corporation Tax returns, Self-Assessments and year-end statutory compliance.", image: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1200&h=800&fit=crop" },
   { slug: "business-advisory", title: "Business Advisory", description: "Financial forecasting, cash-flow modelling, KPI tracking and scaling support.", image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&h=800&fit=crop" },
@@ -193,6 +197,10 @@ const staticPages: Record<
     description:
       "Extend your accounting practice with white-label bookkeeping, tax, payroll and accounts-production support under a structured workflow.",
   },
+  "/quote": {
+    title: "Request a Custom Accounting Quote | 47 Accountants",
+    description: "Tell us about your business or accounting practice, software and monthly workload for a tailored bookkeeping, reporting or outsourcing quote.",
+  },
   "/contact": {
     title: "Contact 47 Accountants | Send an Enquiry",
     description:
@@ -301,6 +309,16 @@ export const getSeoForPath = (pathname: string): SeoDescriptor => {
       );
     }
 
+    if (path === "/solutions/outsource-workload") {
+      seo.structuredData.push({
+        "@context": "https://schema.org",
+        "@type": "Service",
+        name: "White-label accounting for accounting firms",
+        url: seo.canonical,
+        description: seo.description,
+        provider: ORGANIZATION_SCHEMA,
+      });
+    }
     if (path === "/about") seo.structuredData.push(ORGANIZATION_SCHEMA);
     return seo;
   }
@@ -409,6 +427,7 @@ export const PUBLIC_ROUTES: PublicRoute[] = [
   { path: "/industries", priority: 0.7, changeFrequency: "monthly" },
   { path: "/solutions/for-businesses", priority: 0.8, changeFrequency: "monthly" },
   { path: "/solutions/outsource-workload", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/quote", priority: 0.8, changeFrequency: "monthly" },
   { path: "/contact", priority: 0.8, changeFrequency: "yearly" },
   { path: "/blog", priority: 0.8, changeFrequency: "weekly" },
   ...BLOG_SEO_ITEMS.map((post) => ({

@@ -1,3 +1,4 @@
+import { specialistServices } from "../data/specialistServices";
 import RelatedGuide from "../component/common/RelatedGuide";
 import React, { useState, useEffect } from "react";
 import Link from "../component/common/PageLink";
@@ -30,6 +31,7 @@ const ServiceDetailPage: React.FC = () => {
     : undefined;
 
   useEffect(() => {
+    setOpenFaq(0);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [serviceSlug]);
 
@@ -37,7 +39,10 @@ const ServiceDetailPage: React.FC = () => {
     return <NotFound />;
   }
 
-  const relatedServices = Object.values(servicesData)
+  const example = specialistServices[service.slug]?.example;
+  const relatedServices = (example || service.slug === "bookkeeping"
+    ? [servicesData.bookkeeping, ...Object.values(specialistServices)]
+    : Object.values(servicesData))
     .filter((item) => item.slug !== service.slug)
     .slice(0, 3);
 
@@ -122,8 +127,8 @@ const ServiceDetailPage: React.FC = () => {
             <p className="service-hero-desc">{service.heroDesc}</p>
 
             <div className="service-hero-actions">
-              <Link to="/contact" className="service-primary-btn">
-                <span>Book a Strategy Call</span>
+              <Link to={`/quote?service=${service.slug}`} className="service-primary-btn">
+                <span>Get a Custom Quote</span>
                 <ArrowRight size={18} />
               </Link>
               <a href="#features" className="service-secondary-btn">
@@ -133,22 +138,35 @@ const ServiceDetailPage: React.FC = () => {
             </div>
           </motion.div>
 
-          <motion.div
-            className="service-hero-image-wrapper"
-            initial={{ opacity: 0, scale: 0.95, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-          >
-            <OptimizedImage
-              src={service.heroImage}
-              alt={service.title}
-              className="service-hero-image"
-              width={1200}
-              height={800}
-              sizes="(max-width: 900px) 100vw, 44vw"
-              priority
-            />
-          </motion.div>
+          {example ? (
+            <aside className="worked-example">
+              <span className="service-section-badge">Worked example</span>
+              <h2>{example.title}</h2>
+              <dl>
+                {example.rows.map(([label, amount]) => (
+                  <div key={label}><dt>{label}</dt><dd>{amount}</dd></div>
+                ))}
+              </dl>
+              <p>{example.note}</p>
+            </aside>
+          ) : (
+            <motion.div
+              className="service-hero-image-wrapper"
+              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.2 }}
+            >
+              <OptimizedImage
+                src={service.heroImage}
+                alt={service.title}
+                className="service-hero-image"
+                width={1200}
+                height={800}
+                sizes="(max-width: 900px) 100vw, 44vw"
+                priority
+              />
+            </motion.div>
+          )}
         </div>
       </section>
 
@@ -185,7 +203,7 @@ const ServiceDetailPage: React.FC = () => {
             <span className="service-section-badge">Scope of Service</span>
             <h2 className="service-section-title">What's Included in {service.title}</h2>
             <p className="service-section-subtitle">
-              Comprehensive, transparent deliverables tailored to elevate your business operations and compliance.
+              Choose the tasks you need for your business or client files.
             </p>
           </motion.div>
 
@@ -222,7 +240,7 @@ const ServiceDetailPage: React.FC = () => {
             <span className="service-section-badge">Tailored For You</span>
             <h2 className="service-section-title">Who Is This Service For?</h2>
             <p className="service-section-subtitle">
-              Designed specifically to solve financial bottlenecks for dynamic growth-oriented entities.
+              We tailor the work to your records, team and reporting requirements.
             </p>
           </motion.div>
 
@@ -256,9 +274,9 @@ const ServiceDetailPage: React.FC = () => {
             transition={{ duration: 0.5 }}
           >
             <span className="service-section-badge">Our Workflow</span>
-            <h2 className="service-section-title">How We Deliver Excellence</h2>
+            <h2 className="service-section-title">How the work is organised</h2>
             <p className="service-section-subtitle">
-              A structured 4-step onboarding and ongoing execution methodology for seamless results.
+              From the initial conversation to your first handover.
             </p>
           </motion.div>
 
@@ -292,9 +310,9 @@ const ServiceDetailPage: React.FC = () => {
             transition={{ duration: 0.5 }}
           >
             <span className="service-section-badge">Why 47 Accountants</span>
-            <h2 className="service-section-title">Measurable Business Value</h2>
+            <h2 className="service-section-title">What you receive</h2>
             <p className="service-section-subtitle">
-              Experience proactive guidance, precision engineering, and dedicated partner-led service.
+              Agree the reports, responsibilities and deadlines you need before work starts.
             </p>
           </motion.div>
 
@@ -424,13 +442,13 @@ const ServiceDetailPage: React.FC = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <h2 className="service-cta-title">Ready to Elevate Your {service.title}?</h2>
+            <h2 className="service-cta-title">Discuss {service.title} with our team</h2>
             <p className="service-cta-desc">
-              Schedule a confidential 1-on-1 consultation with our senior accounting team today. No obligation, total transparency.
+              Tell us where you operate, which systems you use and what you need help with.
             </p>
             <Link to="/contact" className="service-primary-btn" style={{ padding: "16px 36px", fontSize: "1.05rem" }}>
               <PhoneCall size={20} />
-              <span>Book Your Consultation Now</span>
+              <span>Contact our team</span>
             </Link>
           </motion.div>
         </div>

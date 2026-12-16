@@ -88,7 +88,7 @@ const ToolsSlider: React.FC = () => {
             <span className="tools-gradient-text"> Accounting Tools</span>
           </h2>
           <p className="tools-intro">
-            Our team holds Xero and QuickBooks certifications. Tell us which accounting, payment and banking tools you use so we can confirm how they fit together.
+            Our team holds <a href="/services/xero-bookkeeping/" className="tools-cta-link">Xero</a> and <a href="/services/quickbooks-bookkeeping/" className="tools-cta-link">QuickBooks</a> certifications. Tell us which accounting, payment and banking tools you use so we can confirm how they fit together.
           </p>
         </motion.div>
 

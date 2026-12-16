@@ -1,3 +1,4 @@
+import { specialistServices } from "./specialistServices";
 import {
   BookOpen,
   Shield,
@@ -737,4 +738,5 @@ export const servicesData: Record<string, ServiceData> = {
       },
     ],
   },
+  ...specialistServices,
 };

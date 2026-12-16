@@ -28,8 +28,8 @@ const Privacy: React.FC = () => (
           <h2>Information we collect</h2>
           <p>
             We collect information you submit through our enquiry, consultation,
-            collaboration and newsletter forms. This may include your name,
-            business name, email address, telephone number, service interests and
+            collaboration, quotation and newsletter forms. This may include your name,
+            business name, email address, telephone number, country, preferred contact method, software, workload, service interests and
             message. If you choose to load or use Calendly, Calendly separately
             receives the scheduling information you provide and technical data
             associated with the embedded service.
