@@ -341,6 +341,7 @@ const WorkloadOutsourcingPage: React.FC = () => {
             })}
           </div>
 
+          <p className="related-guide">Compare <Link to="/services/outsourced-bookkeeping-for-accounting-firms">recurring bookkeeping for your practice</Link> with <Link to="/services/year-end-accounts-outsourcing">year-end accounts preparation</Link>.</p>
           <RelatedGuide service="outsource-workload" />
 
           {/* ---------------- CTA Banner ---------------- */}

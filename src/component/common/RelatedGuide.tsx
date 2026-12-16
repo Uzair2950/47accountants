@@ -5,6 +5,11 @@ const topics: Record<string, string> = {
   "xero-bookkeeping": "Managed Bookkeeping",
   "quickbooks-bookkeeping": "Managed Bookkeeping",
   "ecommerce-accounting": "VAT & GST",
+  "outsourced-bookkeeping-for-accounting-firms": "Practice Outsourcing",
+  "year-end-accounts-outsourcing": "Practice Outsourcing",
+  "shopify-accounting": "VAT & GST",
+  "amazon-seller-accounting": "VAT & GST",
+  "catch-up-bookkeeping": "Managed Bookkeeping",
   bookkeeping: "Managed Bookkeeping",
   "tax-compliance": "Corporate Tax",
   "business-advisory": "Audit & Advisory",
@@ -19,6 +24,7 @@ export default function RelatedGuide({ service }: { service: string }) {
   return (
     <aside className="related-guide">
       Related reading · <Link to={`/blog/${guide.slug}`}>{guide.title}</Link>
+      <p><Link to="/resources">View sample reports and handovers</Link></p>
     </aside>
   );
 }

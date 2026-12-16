@@ -12,7 +12,7 @@ const Privacy: React.FC = () => (
         <header className="legal-header">
           <p className="legal-eyebrow">Legal</p>
           <h1>Privacy Policy</h1>
-          <p>Last updated: 19 September 2026</p>
+          <p>Last updated: 16 December 2026</p>
         </header>
 
         <section>
@@ -71,6 +71,12 @@ const Privacy: React.FC = () => (
             Where information is processed outside your country, we use provider
             contractual commitments and other lawful safeguards where required.
           </p>
+        </section>
+
+        <section>
+          <h2>Optional analytics</h2>
+          <p>When available, Google Analytics runs only if you select Allow analytics. It uses cookies and processes device and approximate location information, page visits, sample downloads, contact clicks and successful enquiries. We do not include your name, contact details or message in our analytics events. Google may process data outside your country.</p>
+          <p>Your browser stores your choice locally. Use Analytics settings in the footer to change it when analytics is enabled. Declining leaves the site, contact forms and booking options available.</p>
         </section>
 
         <section>

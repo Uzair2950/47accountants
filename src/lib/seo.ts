@@ -197,6 +197,10 @@ const staticPages: Record<
     description:
       "Extend your accounting practice with white-label bookkeeping, tax, payroll and accounts-production support under a structured workflow.",
   },
+  "/resources": {
+    title: "Sample Accounting Reports & Reconciliations | 47 Accountants",
+    description: "Download free sample PDFs for monthly management accounts, online store payout reconciliation and outsourced bookkeeping handovers for accounting firms.",
+  },
   "/quote": {
     title: "Request a Custom Accounting Quote | 47 Accountants",
     description: "Tell us about your business or accounting practice, software and monthly workload for a tailored bookkeeping, reporting or outsourcing quote.",
@@ -329,6 +333,7 @@ export const getSeoForPath = (pathname: string): SeoDescriptor => {
     if (service) {
       const seo = baseDescriptor(
         path,
+        slug === "outsourced-bookkeeping-for-accounting-firms" ? `${service.title} | 47 Accountants` :
         `${service.title.replace(/ Services$/, "")} Services | 47 Accountants`,
         service.description,
         service.image,
@@ -427,6 +432,7 @@ export const PUBLIC_ROUTES: PublicRoute[] = [
   { path: "/industries", priority: 0.7, changeFrequency: "monthly" },
   { path: "/solutions/for-businesses", priority: 0.8, changeFrequency: "monthly" },
   { path: "/solutions/outsource-workload", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/resources", priority: 0.7, changeFrequency: "monthly" },
   { path: "/quote", priority: 0.8, changeFrequency: "monthly" },
   { path: "/contact", priority: 0.8, changeFrequency: "yearly" },
   { path: "/blog", priority: 0.8, changeFrequency: "weekly" },

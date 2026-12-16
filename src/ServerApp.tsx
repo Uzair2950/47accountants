@@ -3,6 +3,7 @@ import { Route, Routes, StaticRouter } from "react-router";
 import About from "./screen/About";
 import Blog from "./screen/Blog";
 import BlogDetail from "./screen/BlogDetail";
+import Resources from "./screen/Resources";
 import Quote from "./screen/Quote";
 import Contact from "./screen/Contact";
 import EditorialPolicy from "./screen/EditorialPolicy";
@@ -32,6 +33,7 @@ const ServerApp = ({ location }: ServerAppProps) => (
         <Route path="/industries" element={<Industries />} />
         <Route path="/solutions/for-businesses" element={<ForBusinessesPage />} />
         <Route path="/solutions/outsource-workload" element={<WorkloadOutsourcingPage />} />
+        <Route path="/resources" element={<Resources />} />
         <Route path="/quote" element={<Quote />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/blog" element={<Blog />} />

@@ -768,3 +768,11 @@
 .handover-example a { color: var(--text-primary); text-underline-offset: 4px; }
 .service-hero-container > div { min-width: 0; }
 .service-hero-title, .service-section-title, .solutions-hero-title { overflow-wrap: anywhere; }
+
+.worked-example a { color: var(--text-primary); text-underline-offset: 4px; }
+.worked-example h3 { margin: 22px 0 6px; font-size: 1.15rem; }
+.report-card { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.report-card a[download] { flex: 1; grid-template-rows: auto 1fr auto; }
+.report-card a[download] > span:last-child { grid-column: 1 / -1; color: var(--text-primary); }
+.report-card a:last-child { display: block; padding: 12px 16px; font-size: .95rem; text-align: center; }
+.services-hub-page main:has(.report-card) { padding-bottom: 64px; }

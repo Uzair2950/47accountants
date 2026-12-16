@@ -17,6 +17,7 @@ const services = [
   { slug: "outsourcing", title: "White-label accounting" },
   { slug: "other", title: "Multiple services or unsure" },
 ];
+const practiceServices = new Set(["outsourcing", "outsourced-bookkeeping-for-accounting-firms", "year-end-accounts-outsourcing"]);
 const platforms = ["Xero", "QuickBooks Online", "Sage", "Spreadsheets", "Other or multiple", "Not set up yet"];
 
 export default function Quote() {
@@ -38,7 +39,7 @@ function QuoteRequest({ search }: { search: string }) {
   useEffect(() => {
     const params = new URLSearchParams(search);
     const slug = services.find(item => item.slug === params.get("service"))?.slug ?? "";
-    setFirm(params.get("audience") === "firm" || slug === "outsourcing");
+    setFirm(params.get("audience") === "firm" || practiceServices.has(slug));
     setService(slug);
     setSoftware(slug === "xero-bookkeeping" ? "Xero" : slug === "quickbooks-bookkeeping" ? "QuickBooks Online" : "");
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -85,7 +86,7 @@ function QuoteRequest({ search }: { search: string }) {
     }
     setPending(null);
     setStatus("sent");
-    trackConversion("quote_request");
+    trackConversion("quote_request", { service_slug: service, audience_type: firm ? "firm" : "business" });
   }
 
   return (
@@ -122,7 +123,7 @@ function QuoteRequest({ search }: { search: string }) {
                         onClick={() => {
                           if (firm === isFirm) return;
                           setFirm(isFirm);
-                          if (!isFirm && service === "outsourcing") setService("");
+                          if (!isFirm && practiceServices.has(service)) setService("");
                           if (isFirm && !service) setService("outsourcing");
                         }}>
                         {isFirm ? <Briefcase /> : <Building2 />}
@@ -142,7 +143,7 @@ function QuoteRequest({ search }: { search: string }) {
                         if (slug === "quickbooks-bookkeeping") setSoftware("QuickBooks Online");
                       }}>
                         <option value="">Choose a service</option>
-                        {services.filter(item => firm || item.slug !== "outsourcing").map(item =>
+                        {services.filter(item => firm || !practiceServices.has(item.slug)).map(item =>
                           <option key={item.slug} value={item.slug}>{item.title}</option>)}
                       </select>
                     </label>

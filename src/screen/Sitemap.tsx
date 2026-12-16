@@ -15,6 +15,7 @@ const primaryLinks = [
   ["Contact", "/contact"],
   ["For Businesses", "/solutions/for-businesses"],
   ["Workload Outsourcing", "/solutions/outsource-workload"],
+  ["Sample accounting reports", "/resources"],
   ["Blog", "/blog"],
   ["Editorial Policy", "/editorial-policy"],
   ["Privacy Policy", "/privacy"],

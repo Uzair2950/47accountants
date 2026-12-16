@@ -120,6 +120,19 @@ const ForBusinessesPage: React.FC = () => {
         </div>
       </section>
 
+      <section className="worked-example handover-example">
+        <span className="service-section-badge">International businesses</span>
+        <h2>Which accounting support fits your business?</h2>
+        <h3>Several months behind</h3>
+        <p>Start with <Link to="/services/catch-up-bookkeeping">a review of overdue books</Link>. We identify the last reliable balance, separate missing documents from posting errors and agree which months to prioritise.</p>
+        <h3>Running a business across borders</h3>
+        <p>For <Link to="/services/bookkeeping">monthly bookkeeping</Link>, tell us your entity locations, reporting currency and time zone. We agree the close date and confirm who handles country-specific payroll, tax filings and statutory sign-off before work starts.</p>
+        <h3>Selling through several channels</h3>
+        <p>We can reconcile <Link to="/services/shopify-accounting">Shopify orders</Link> and <Link to="/services/amazon-seller-accounting">Amazon settlements</Link> separately. A combined report can then show fees, refunds and money still due for each channel.</p>
+        <h3>Preparing for a quote</h3>
+        <p>Entity count, monthly transactions, software, currencies and reporting frequency affect the scope. Use approximate totals. See a <Link to="/resources">sample month-end report</Link> before deciding what to include.</p>
+      </section>
+
       {/* ---------------- Metrics Section ---------------- */}
       <section className="solutions-metrics-section">
         <div className="solutions-metrics-container">

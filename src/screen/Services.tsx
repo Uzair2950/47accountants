@@ -30,10 +30,22 @@ const Services: React.FC = () => {
         <section className="specialist-links related-services" aria-labelledby="specialist-heading">
           <h2 id="specialist-heading">Bookkeeping by platform and sales channel</h2>
           <div className="related-services-grid">
-            {Object.values(specialistServices).map(service => (
+            {Object.values(specialistServices).filter(service => !["outsourced-bookkeeping-for-accounting-firms", "year-end-accounts-outsourcing"].includes(service.slug)).map(service => (
               <Link key={service.slug} to={`/services/${service.slug}`}>
                 <span>{service.title}</span><ArrowRight size={17} aria-hidden="true" />
                 <small>{service.shortDesc}</small>
+              </Link>
+            ))}
+          </div>
+        </section>
+        <section className="specialist-links related-services" aria-label="Practice services">
+          <h2>Support for accounting firms</h2>
+          <div className="related-services-grid">
+            <Link to="/solutions/outsource-workload"><span>White-label accounting</span><ArrowRight size={17} /><small>Compare ways to delegate work while retaining client relationships.</small></Link>
+            {["outsourced-bookkeeping-for-accounting-firms", "year-end-accounts-outsourcing"].map(slug => (
+              <Link key={slug} to={"/services/" + slug}>
+                <span>{specialistServices[slug].title}</span><ArrowRight size={17} aria-hidden="true" />
+                <small>{specialistServices[slug].shortDesc}</small>
               </Link>
             ))}
           </div>

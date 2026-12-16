@@ -177,6 +177,9 @@ const BlogDetail: React.FC = () => {
                 <Link to="/services/bookkeeping">Explore managed bookkeeping services</Link>
               )}
 
+              {post.category === "Practice Outsourcing" && <p>Compare <Link to="/services/outsourced-bookkeeping-for-accounting-firms">monthly file preparation</Link> and <Link to="/services/year-end-accounts-outsourcing">year-end working papers</Link>.</p>}
+              {post.category === "Managed Bookkeeping" && <p>Behind on your books? Review the <Link to="/services/catch-up-bookkeeping">cleanup process</Link> and <Link to="/resources">sample reports</Link>.</p>}
+              {post.category === "VAT & GST" && <p>See how we reconcile <Link to="/services/shopify-accounting">Shopify orders</Link> and <Link to="/services/amazon-seller-accounting">Amazon reserves</Link>.</p>}
               {/* Keywords / SEO Tags */}
               <div className="blog-footer-tags-wrapper">
                 <Tag size={16} style={{ color: "var(--color-gold-primary)" }} />

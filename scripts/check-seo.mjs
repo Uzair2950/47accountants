@@ -21,6 +21,7 @@ assert.equal(pages.size, urls.length, "Duplicate sitemap entries");
 if (live) assert.deepEqual(urls, locations(await local("/sitemap.xml")), "Deployed sitemap differs from build");
 assert.ok((await get("/robots.txt")).includes("Sitemap: " + origin + "/sitemap.xml"));
 
+const samples = new Set();
 const titles = new Set();
 const linked = new Set();
 const anchors = new Set();
@@ -70,6 +71,11 @@ for (const url of urls) {
   assert.ok(html.match(/rel="stylesheet"/g)?.length >= 2, "Missing route styles " + url);
   for (const [, id] of html.matchAll(/\sid="([^"]+)"/g)) anchors.add(url + "#" + id);
   for (const [, href] of html.matchAll(/<a\s[^>]*?href="([^"]+)"/g)) {
+    if (pathname === "/resources/" && /^\/samples\/[a-z-]+\.pdf$/.test(href)) {
+      samples.add(href);
+      assert.ok((await get(href)).startsWith("%PDF-"), "Invalid report " + href);
+      continue;
+    }
     const dest = verifyLink(href, url);
     if (dest && dest !== url) linked.add(dest);
   }
@@ -86,6 +92,7 @@ for (const url of urls) {
     if (schema["@type"] === "Service") assert.equal(schema.url, url);
   }
 }
+assert.equal(samples.size, 3, "Expected three sample report downloads");
 for (const page of pages) assert.ok(linked.has(page), "Orphan page " + page);
 for (const fragment of fragments) assert.ok(anchors.has(fragment), "Missing anchor " + fragment);
 const rules = await local("/_redirects");

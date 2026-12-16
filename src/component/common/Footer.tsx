@@ -9,7 +9,7 @@ import {
 import DeferredCaptcha from "./DeferredCaptcha";
 import type { HCaptchaInstance } from "./Web3FormsCaptcha";
 import { submitWeb3Form } from "../../lib/web3forms";
-import { trackConversion } from "../../lib/analytics";
+import { measurementId, trackConversion } from "../../lib/analytics";
 import "../../css/common/footer.css";
 
 import LogoBadge from "../../assets/image/LogoBadge.webp";
@@ -92,6 +92,7 @@ const Footer: React.FC = () => {
     company: [
       { name: "About Us", path: "/about" },
       { name: "Industries", path: "/industries" },
+      { name: "Sample reports", path: "/resources" },
       { name: "Blog", path: "/blog" },
       { name: "Contact", path: "/contact" },
     ],
@@ -293,7 +294,7 @@ const Footer: React.FC = () => {
               </a>
               <div className="contact-info-item">
                 <Mail size={16} />
-                <span>info@47accountants.com</span>
+                <a style={{ color: "inherit" }} href="mailto:info@47accountants.com">info@47accountants.com</a>
               </div>
             </div>
           </motion.div>
@@ -308,6 +309,11 @@ const Footer: React.FC = () => {
             </p>
 
             <div className="footer-bottom-links">
+              {measurementId && (
+                <button type="button" className="footer-bottom-link" onClick={() => window.dispatchEvent(new Event("47a:preferences"))}>
+                  Analytics settings
+                </button>
+              )}
               <Link to="/privacy" className="footer-bottom-link">
                 Privacy
               </Link>

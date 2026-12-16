@@ -40,7 +40,13 @@ const ServiceDetailPage: React.FC = () => {
   }
 
   const example = specialistServices[service.slug]?.example;
-  const relatedServices = (example || service.slug === "bookkeeping"
+  const connections: Record<string, string[]> = {
+    "outsourced-bookkeeping-for-accounting-firms": ["year-end-accounts-outsourcing", "catch-up-bookkeeping", "bookkeeping"],
+    "year-end-accounts-outsourcing": ["outsourced-bookkeeping-for-accounting-firms", "catch-up-bookkeeping", "tax-compliance"],
+    "shopify-accounting": ["ecommerce-accounting", "amazon-seller-accounting", "xero-bookkeeping"],
+    "amazon-seller-accounting": ["ecommerce-accounting", "shopify-accounting", "quickbooks-bookkeeping"],
+  };
+  const relatedServices = connections[service.slug]?.map(slug => servicesData[slug]) ?? (example || service.slug === "bookkeeping"
     ? [servicesData.bookkeeping, ...Object.values(specialistServices)]
     : Object.values(servicesData))
     .filter((item) => item.slug !== service.slug)
@@ -432,6 +438,20 @@ const ServiceDetailPage: React.FC = () => {
             </div>
           </div>
 
+          {service.slug === "bookkeeping" && (
+            <section className="worked-example">
+              <span className="service-section-badge">Monthly bookkeeping for global teams</span>
+              <h2>What happens when a payment crosses two months?</h2>
+              <p>Imagine a customer pays a €2,000 invoice on 30 June. The processor deducts €60 and deposits €1,940 on 2 July. At the June close we match the invoice to the payment record, identify the fee and show the €1,940 still due from the processor. In July we match the bank receipt against that balance.</p>
+              <h3>What we need from you</h3>
+              <p>Tell us the last reconciled month, bank and processor count, currencies and reporting deadline. If earlier months are incomplete, start with <Link to="/services/catch-up-bookkeeping">catch-up bookkeeping</Link>.</p>
+              <h3>What you receive</h3>
+              <p>Review reconciliations, open queries, a profit and loss report and balance sheet in your agreed reporting currency. We confirm local filing responsibilities separately. Practices can also <Link to="/services/outsourced-bookkeeping-for-accounting-firms">delegate monthly client files</Link>.</p>
+            </section>
+          )}
+          {service.slug === "ecommerce-accounting" && (
+            <p className="related-guide">See how we reconcile <Link to="/services/shopify-accounting">Shopify payouts</Link> and <Link to="/services/amazon-seller-accounting">Amazon settlements</Link>.</p>
+          )}
           <RelatedGuide service={service.slug} />
 
           {/* ---------------- CTA Banner ---------------- */}
