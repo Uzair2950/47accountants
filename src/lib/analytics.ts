@@ -83,6 +83,10 @@ export function setMeasurement(allow: boolean) {
   document.head.appendChild(script);
 }
 
+export function trackJourney(name: "calculator_complete" | "quote_intent" | "quote_start" | "quote_verification" | "quote_failed", audience?: "firm" | "business") {
+  if (enabled) send(name, { page_path: location.pathname, ...(audience ? { audience_type: audience } : {}) });
+}
+
 export function recordPage(path: string) {
   if (!enabled || lastPath === path) return;
   send("page_view", {

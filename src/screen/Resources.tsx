@@ -72,6 +72,10 @@ export default function Resources() {
             ))}
           </div>
         </section>
+        <section className="specialist-links related-services">
+          <h2>Plan with your own figures</h2>
+          <p><Link className="service-secondary-btn" to="/tools">Explore accounting calculators</Link></p>
+        </section>
         <aside className="worked-example handover-example">
           <h2>What would you like to see each month?</h2>
           <p>Share your software, reporting currency and deadline. We’ll confirm which reports fit your business or practice.</p>

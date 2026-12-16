@@ -75,7 +75,7 @@ const Privacy: React.FC = () => (
 
         <section>
           <h2>Optional analytics</h2>
-          <p>When available, Google Analytics runs only if you select Allow analytics. It uses cookies and processes device and approximate location information, page visits, sample downloads, contact clicks and successful enquiries. We do not include your name, contact details or message in our analytics events. Google may process data outside your country.</p>
+          <p>When available, Google Analytics runs only if you select Allow analytics. It uses cookies and processes device and approximate location information, page visits, sample downloads, calculator completions, contact clicks, quote form progress and successful enquiries. Calculator inputs and results stay in your browser. We do not include your name, contact details or message in our analytics events. Google may process data outside your country.</p>
           <p>Your browser stores your choice locally. Use Analytics settings in the footer to change it when analytics is enabled. Declining leaves the site, contact forms and booking options available.</p>
         </section>
 

@@ -92,6 +92,7 @@ const Footer: React.FC = () => {
     company: [
       { name: "About Us", path: "/about" },
       { name: "Industries", path: "/industries" },
+      { name: "Accounting calculators", path: "/tools" },
       { name: "Sample reports", path: "/resources" },
       { name: "Blog", path: "/blog" },
       { name: "Contact", path: "/contact" },

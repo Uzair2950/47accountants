@@ -1,6 +1,7 @@
-import { guideDate, guides } from "../data/guides";
+import { guideDate, guideIndex } from "../data/guideIndex";
+import { planningPages, toolHub } from "../data/planning";
 import { team } from "../data/team";
-import { specialistServices } from "../data/specialistServices";
+import { serviceIndex } from "../data/serviceIndex";
 import { pagePath } from "./pagePath";
 
 export const SITE_NAME = "47 Accountants";
@@ -30,7 +31,7 @@ interface BlogSeoItem {
 }
 
 export const SERVICE_SEO_ITEMS: ServiceSeoItem[] = [
-  ...Object.values(specialistServices).map(({ slug, title, shortDesc, heroImage }) => ({
+  ...Object.values(serviceIndex).map(({ slug, title, shortDesc, heroImage }) => ({
     slug, title, description: shortDesc, image: heroImage,
   })),
   { slug: "bookkeeping", title: "Managed Bookkeeping", description: "Accurate ledgers, automated bank reconciliations and trial-balance ready books.", image: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=1200&h=800&fit=crop" },
@@ -123,7 +124,7 @@ const originalArticles: BlogSeoItem[] = [
 
 export const BLOG_SEO_ITEMS: BlogSeoItem[] = [
   ...originalArticles,
-  ...guides.map(({slug, title, category, image, excerpt}) => ({
+  ...Object.values(guideIndex).map(({slug, title, category, image, excerpt}) => ({
     slug, title, category, image,
     seoTitle: title + " | " + SITE_NAME,
     description: excerpt,
@@ -299,6 +300,19 @@ export const getSeoForPath = (pathname: string): SeoDescriptor => {
   const path = normalisePath(pathname);
   const staticPage = staticPages[path];
 
+  const page = planningPages.find(item => item.path === path);
+  if (page) {
+    const seo = baseDescriptor(path, page.name + " | " + SITE_NAME, page.description);
+    const industry = path.startsWith("/industries/");
+    const parent = industry ? { name: "Industries", path: "/industries" } : toolHub;
+    seo.structuredData.push(breadcrumbSchema([{name: "Home", path: "/"}, ...(page === toolHub ? [] : [parent]), {name: page.name, path}]));
+    if (industry) seo.structuredData.push({
+      "@context": "https://schema.org", "@type": "Service", name: page.name,
+      url: seo.canonical, description: page.description, provider: ORGANIZATION_SCHEMA, areaServed: "Worldwide",
+    });
+    return seo;
+  }
+
   const member = team.find(person => path === "/team/" + person.id);
   if (member) {
     const image = new URL(member.image, SITE_URL).href;
@@ -452,6 +466,7 @@ export const getSeoForPath = (pathname: string): SeoDescriptor => {
 
 export const PUBLIC_ROUTES: PublicRoute[] = [
   { path: "/", priority: 1, changeFrequency: "weekly" },
+  ...planningPages.map(({path}) => ({path, priority: 0.7, changeFrequency: "monthly" as const})),
   ...team.map(person => ({path: "/team/" + person.id, priority: 0.5, changeFrequency: "monthly" as const})),
   { path: "/about", priority: 0.7, changeFrequency: "monthly" },
   { path: "/services", priority: 0.9, changeFrequency: "monthly" },

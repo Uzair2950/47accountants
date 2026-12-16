@@ -1,5 +1,7 @@
 import { Suspense } from "react";
 import { Route, Routes, StaticRouter } from "react-router";
+import Tools from "./screen/Tools";
+import IndustryDetail from "./screen/IndustryDetail";
 import TeamProfile from "./screen/TeamProfile";
 import About from "./screen/About";
 import Blog from "./screen/Blog";
@@ -32,6 +34,8 @@ const ServerApp = ({ location }: ServerAppProps) => (
         <Route path="/about" element={<About />} />
         <Route path="/services" element={<Services />} />
         <Route path="/services/:serviceSlug" element={<ServiceDetailPage />} />
+        <Route path="/tools/:tool?" element={<Tools />} />
+        <Route path="/industries/:sector" element={<IndustryDetail />} />
         <Route path="/industries" element={<Industries />} />
         <Route path="/solutions/for-businesses" element={<ForBusinessesPage />} />
         <Route path="/solutions/outsource-workload" element={<WorkloadOutsourcingPage />} />

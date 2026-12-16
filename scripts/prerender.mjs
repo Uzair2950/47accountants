@@ -80,10 +80,13 @@ const screenNames = {
 function pageTemplate(route) {
   const name = screenNames[route] ??
     (route.startsWith("/services/") ? "ServiceDetailPage" :
+      route.startsWith("/industries/") ? "IndustryDetail" :
+      route === "/tools" || route.startsWith("/tools/") ? "Tools" :
       route.startsWith("/team/") ? "TeamProfile" :
       route.startsWith("/blog/") ? "BlogDetail" :
         route.slice(1).replace(/(^|-)([a-z])/g, (_, prefix, letter) => letter.toUpperCase()));
   const styles = new Set();
+  const modules = new Set();
   const visited = new Set(["index.html"]);
   function addStyles(key) {
     if (visited.has(key)) return;
@@ -91,11 +94,12 @@ function pageTemplate(route) {
     const chunk = manifest[key];
     if (!chunk) throw new Error("Missing Vite entry for " + key);
     chunk.imports?.forEach(addStyles);
+    if (chunk.file.endsWith(".js") && !template.includes('href="/' + chunk.file + '"')) modules.add(chunk.file);
     chunk.css?.forEach(file => styles.add(file));
   }
   addStyles("src/screen/" + name + ".tsx");
   const tags = [...styles].map(file => '  <link rel="stylesheet" href="/' + file + '">');
-  return template.replace("</head>", [...tags, "</head>"].join("\n"));
+  return template.replace("</head>", [...tags, ...Array.from(modules, file => '  <link rel="modulepreload" href="/' + file + '">'), "</head>"].join("\n"));
 }
 
 const pageOutputPath = (routePath) => {

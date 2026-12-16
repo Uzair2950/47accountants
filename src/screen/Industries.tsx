@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { sectors } from "../data/planning";
 import Link from "../component/common/PageLink";
 import { motion, Variants } from "framer-motion";
 import {
@@ -193,6 +194,9 @@ const Industries: React.FC = () => {
                       <span style={{ fontSize: "0.85rem", fontWeight: 600, color: "var(--text-secondary)" }}>
                         Recommended Services:
                       </span>
+                      {sectors.filter(item => industry.id === (item.path.includes("saas") || item.path.includes("startup") ? "tech-saas" : "professional-services")).map(item => (
+                        <Link key={item.path} to={item.path} className="industry-service-tag"><span>{item.name}</span><ArrowRight size={12} /></Link>
+                      ))}
                       {industry.recommendedServices.map((service, idx) => (
                         <Link
                           key={idx}

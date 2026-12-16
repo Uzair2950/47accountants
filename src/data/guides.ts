@@ -1,13 +1,11 @@
-export const guideDate = "2026-12-16";
+import { guideIndex } from "./guideIndex";
+export { guideDate } from "./guideIndex";
 
 export const guides = [
   {
-    slug: "outsource-bookkeeping-without-losing-control",
-    title: "How to Outsource Bookkeeping Without Losing Client Control",
-    category: "Practice Outsourcing",
+    ...guideIndex["outsource-bookkeeping-without-losing-control"],
     service: "outsourced-bookkeeping-for-accounting-firms",
     template: "practice-review",
-    excerpt: "Separate preparation, review and client contact before you delegate a monthly file. Use this handover plan to decide what stays with your firm.",
     intro: "A client asks why their bank balance changed after the books were closed. Can your team explain the change without forwarding the question to someone else? Use that situation to design the handover before a provider touches a live file.",
     sections: [
       {
@@ -38,15 +36,11 @@ export const guides = [
       "accounting",
       "firms"
     ],
-    image: "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=1200&h=720&fit=crop"
   },
   {
-    slug: "catch-up-bookkeeping-six-months",
-    title: "Six Months Behind on Bookkeeping? A Catch-Up Plan",
-    category: "Managed Bookkeeping",
+    ...guideIndex["catch-up-bookkeeping-six-months"],
     service: "catch-up-bookkeeping",
     template: "monthly-close",
-    excerpt: "Find the last reliable balance, build a missing-records list and scope a six-month bookkeeping backlog before asking for a quote.",
     intro: "Six months of bank feeds can look complete even when a card account is missing. Start with a calendar of accounts and statements. It will tell you which month you can finish first and where a missing document will block the next one.",
     sections: [
       {
@@ -75,15 +69,11 @@ export const guides = [
       "catch",
       "bookkeeping"
     ],
-    image: "https://images.unsplash.com/photo-1434626881859-194d67b2b86f?w=1200&h=720&fit=crop"
   },
   {
-    slug: "shopify-payout-less-than-sales",
-    title: "Why Your Shopify Payout Is Lower Than Sales",
-    category: "E-commerce Accounting",
+    ...guideIndex["shopify-payout-less-than-sales"],
     service: "shopify-accounting",
     template: "payout-check",
-    excerpt: "Trace a Shopify deposit through refunds, fees, payment gateways and timing differences with a worked payout comparison.",
     intro: "A store shows €5,100 in captured payments for the week and a €4,450 deposit. The €650 gap is a question to investigate. Before treating it as a cost, find out which orders belong to the deposit.",
     sections: [
       {
@@ -112,15 +102,11 @@ export const guides = [
       "shopify",
       "accounting"
     ],
-    image: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=1200&h=720&fit=crop"
   },
   {
-    slug: "white-label-accounting-vs-hiring",
-    title: "White-Label Accounting or an In-House Hire?",
-    category: "Practice Outsourcing",
+    ...guideIndex["white-label-accounting-vs-hiring"],
     service: "outsource-workload",
     template: "practice-review",
-    excerpt: "Compare the capacity, supervision and continuity of a white-label accounting team with an internal hire using your own workload figures.",
     intro: "A practice needs help with 30 monthly files. The choice between a new colleague and an outside team depends on the work that can move, how often demand peaks and who still has to review it. A headcount comparison misses all three.",
     sections: [
       {
@@ -149,15 +135,11 @@ export const guides = [
       "outsource",
       "workload"
     ],
-    image: "https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1200&h=720&fit=crop"
   },
   {
-    slug: "multi-currency-bookkeeping-month-end",
-    title: "Multi-Currency Bookkeeping at Month-End",
-    category: "Managed Bookkeeping",
+    ...guideIndex["multi-currency-bookkeeping-month-end"],
     service: "bookkeeping",
     template: "monthly-close",
-    excerpt: "Match an overseas invoice to a bank deposit, separate fees from exchange differences and identify what remains unsettled at month-end.",
     intro: "A €2,000 customer payment reaches a dollar bank account as $2,145. Your invoice report shows $2,200. Before classifying the $55 difference, reconstruct what the customer paid and what the bank converted.",
     sections: [
       {
@@ -185,15 +167,11 @@ export const guides = [
     keywords: [
       "bookkeeping"
     ],
-    image: "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=1200&h=720&fit=crop"
   },
   {
-    slug: "year-end-accounts-outsourcing-checklist",
-    title: "Year-End Accounts Outsourcing Checklist for Firms",
-    category: "Practice Outsourcing",
+    ...guideIndex["year-end-accounts-outsourcing-checklist"],
     service: "year-end-accounts-outsourcing",
     template: "practice-review",
-    excerpt: "Check opening balances, schedules and unresolved decisions before outsourcing year-end accounts preparation to another team.",
     intro: "A tidy folder can still contain an unreviewable year-end file. Before you delegate preparation, choose one balance and ask whether a colleague could trace it from the trial balance to evidence without calling the client.",
     sections: [
       {
@@ -223,15 +201,11 @@ export const guides = [
       "accounts",
       "outsourcing"
     ],
-    image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1200&h=720&fit=crop"
   },
   {
-    slug: "amazon-settlement-reserve-reconciliation",
-    title: "How to Reconcile Amazon Settlements and Reserves",
-    category: "E-commerce Accounting",
+    ...guideIndex["amazon-settlement-reserve-reconciliation"],
     service: "amazon-seller-accounting",
     template: "payout-check",
-    excerpt: "Check what Amazon withheld, what it released and how the movement in reserves changes the amount that reaches your bank.",
     intro: "Two settlement periods can show identical order receipts and different bank deposits. One reason is the change in funds held between periods. A separate reserve schedule helps you explain that difference without mixing withheld cash with selling costs.",
     sections: [
       {
@@ -261,15 +235,11 @@ export const guides = [
       "seller",
       "accounting"
     ],
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&h=720&fit=crop"
   },
   {
-    slug: "accounting-firm-busy-season-capacity",
-    title: "Planning Busy Season Capacity for an Accounting Firm",
-    category: "Practice Outsourcing",
+    ...guideIndex["accounting-firm-busy-season-capacity"],
     service: "outsourced-bookkeeping-for-accounting-firms",
     template: "practice-review",
-    excerpt: "Estimate how many client files your team can prepare and review before a deadline, then decide which work to delegate.",
     intro: "An extra preparer can make a review queue longer. Before outsourcing a deadline batch, calculate how many files can pass through both preparation and review during the same week.",
     sections: [
       {
@@ -300,6 +270,5 @@ export const guides = [
       "accounting",
       "firms"
     ],
-    image: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=1200&h=720&fit=crop"
   }
 ];

@@ -15,8 +15,9 @@ const buildUnsplashSrcSet = (
 ): string | undefined => {
   if (!src.startsWith("https://images.unsplash.com/")) return undefined;
 
-  return [480, 768, 1200]
-    .filter((width, index, widths) => width < sourceWidth || index === widths.length - 1)
+  return [240, 360, 480, 640, 768, 960, 1200]
+    .filter(width => width < Math.min(sourceWidth, 1200))
+    .concat(Math.min(sourceWidth, 1200))
     .map((width) => {
       const url = new URL(src);
       url.searchParams.set("w", String(width));

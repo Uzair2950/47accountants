@@ -1,0 +1,27 @@
+.planner {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 5vw, 64px);
+}
+.planner label { display: block; font-weight: 600; margin: 16px 0; }
+.planner input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  margin-top: 6px;
+  font: inherit;
+  color: var(--text-primary);
+  background: var(--bg-main);
+  border: 1px solid var(--border-gold);
+  border-radius: 10px;
+}
+.planner input:focus-visible { outline: 2px solid var(--color-gold-primary); }
+.planner button { cursor: pointer; margin: 4px 0; }
+.planner dl { margin-top: 18px; }
+.planner dd { overflow-wrap: anywhere; text-align: right; }
+.planner p { margin: 12px 0; }
+@media (max-width: 780px) {
+  .planner { grid-template-columns: minmax(0, 1fr); }
+  .planner dl > div { flex-wrap: wrap; }
+}

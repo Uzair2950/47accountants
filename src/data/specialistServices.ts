@@ -1,3 +1,4 @@
+import { serviceIndex } from "./serviceIndex";
 import { BookOpen, Calculator, ShoppingBag } from "lucide-react";
 import type { ServiceData } from "./servicesData";
 
@@ -11,13 +12,10 @@ export interface SpecialistService extends ServiceData {
 
 export const specialistServices: Record<string, SpecialistService> = {
   "xero-bookkeeping": {
-    slug: "xero-bookkeeping",
-    title: "Xero Bookkeeping",
+    ...serviceIndex["xero-bookkeeping"],
     badge: "Xero certified team members",
     subtitle: "A monthly close for your Xero organisation",
-    shortDesc: "Reconcile Xero bank feeds, review unpaid invoices and prepare monthly reports across currencies for your business or accounting practice.",
     heroDesc: "We match bank activity to invoices and bills, investigate unreconciled items and prepare monthly reports. Keep your existing Xero organisation and choose the work you want us to handle remotely.",
-    heroImage: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=1200&h=800&fit=crop",
     icon: BookOpen, accentColor: "var(--color-gold-primary)", softBg: "var(--color-gold-soft)",
     example: {
       title: "Matching a customer payment",
@@ -60,13 +58,10 @@ export const specialistServices: Record<string, SpecialistService> = {
     ],
   },
   "quickbooks-bookkeeping": {
-    slug:"quickbooks-bookkeeping",
-    title:"QuickBooks Bookkeeping",
+    ...serviceIndex["quickbooks-bookkeeping"],
     badge:"QuickBooks certified team members",
     subtitle:"Clean up and maintain QuickBooks Online",
-    shortDesc:"Get help with QuickBooks Online cleanup, bank and credit card reconciliations, undeposited funds and monthly reporting.",
     heroDesc:"If cash in the bank differs from your reports, we trace deposits, check duplicate entries and reconcile your QuickBooks Online accounts. We also prepare monthly files for accounting firms worldwide.",
-    heroImage:"https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&h=800&fit=crop",
     icon:Calculator, accentColor:"var(--color-gold-primary)", softBg:"var(--color-gold-soft)",
     example:{
       title:"Tracing a grouped deposit",
@@ -109,13 +104,10 @@ export const specialistServices: Record<string, SpecialistService> = {
     ],
   },
   "ecommerce-accounting": {
-    slug:"ecommerce-accounting",
-    title:"E-commerce Accounting",
+    ...serviceIndex["ecommerce-accounting"],
     badge:"Online stores and marketplaces",
     subtitle:"Follow each payout from checkout to bank",
-    shortDesc:"Reconcile Shopify, Amazon and payment processor payouts, refunds, fees and inventory costs across storefronts and currencies.",
     heroDesc:"A bank deposit rarely tells you what your store sold. We break down marketplace settlements, payment fees, returns and reserves so you can compare performance across channels and currencies.",
-    heroImage:"https://images.unsplash.com/photo-1556742049-0a67daf40958?w=1200&h=800&fit=crop",
     icon:ShoppingBag, accentColor:"var(--color-gold-primary)", softBg:"var(--color-gold-soft)",
     example:{
       title:"From checkout to payout",
@@ -158,13 +150,10 @@ export const specialistServices: Record<string, SpecialistService> = {
     ],
   },
   "outsourced-bookkeeping-for-accounting-firms": {
-    slug: "outsourced-bookkeeping-for-accounting-firms",
-    title: "Outsourced Bookkeeping for Accounting Firms",
+    ...serviceIndex["outsourced-bookkeeping-for-accounting-firms"],
     badge: "Practice support",
     subtitle: "Delegate recurring client files",
-    shortDesc: "Outsource monthly bookkeeping under your firm’s name. Set review thresholds, retain client contact and receive reconciled files with an exception list.",
     heroDesc: "Your practice sets the close date and the rules for each ledger. We prepare the files in your workflow and return questions to a named reviewer. Your firm decides what goes to the client.",
-    heroImage: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=1200&h=800&fit=crop",
     icon: BookOpen,
     accentColor: "var(--color-gold-primary)",
     softBg: "var(--color-gold-soft)",
@@ -205,13 +194,10 @@ export const specialistServices: Record<string, SpecialistService> = {
     ],
   },
   "catch-up-bookkeeping": {
-    slug: "catch-up-bookkeeping",
-    title: "Catch-Up & Cleanup Bookkeeping",
+    ...serviceIndex["catch-up-bookkeeping"],
     badge: "Historical records",
     subtitle: "Bring overdue books up to date",
-    shortDesc: "Catch up overdue bookkeeping and clean up duplicate entries, missing transactions and unreconciled balances in Xero or QuickBooks Online.",
     heroDesc: "If the last clean month is unclear, we trace the opening balance before posting new entries. You get a plan for the backlog, a list of missing evidence and a record of every agreed correction.",
-    heroImage: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&h=800&fit=crop",
     icon: BookOpen,
     accentColor: "var(--color-gold-primary)",
     softBg: "var(--color-gold-soft)",
@@ -252,13 +238,10 @@ export const specialistServices: Record<string, SpecialistService> = {
     ],
   },
   "shopify-accounting": {
-    slug: "shopify-accounting",
-    title: "Shopify Accounting",
+    ...serviceIndex["shopify-accounting"],
     badge: "Online retail",
     subtitle: "Reconcile orders, payouts and returns",
-    shortDesc: "Shopify bookkeeping for international stores. Match Shopify Payments deposits to orders, refunds and fees, including separate gateways and currencies.",
     heroDesc: "One bank deposit can cover several selling days. We use payout references to connect order activity with deposits and show what is still due from each payment provider.",
-    heroImage: "https://images.unsplash.com/photo-1556742049-0a67daf40958?w=1200&h=800&fit=crop",
     icon: ShoppingBag,
     accentColor: "var(--color-gold-primary)",
     softBg: "var(--color-gold-soft)",
@@ -299,13 +282,10 @@ export const specialistServices: Record<string, SpecialistService> = {
     ],
   },
   "amazon-seller-accounting": {
-    slug: "amazon-seller-accounting",
-    title: "Amazon Seller Accounting",
+    ...serviceIndex["amazon-seller-accounting"],
     badge: "Marketplace bookkeeping",
     subtitle: "Explain each marketplace settlement",
-    shortDesc: "Amazon seller bookkeeping for FBA and merchant-fulfilled orders. Reconcile settlement reports, fees, refunds and reserves with bank deposits by marketplace.",
     heroDesc: "Your Amazon deposit can include charges, withheld amounts and releases from earlier periods. We trace the settlement report to the bank and list the balances still held by each marketplace.",
-    heroImage: "https://images.unsplash.com/photo-1556742049-0a67daf40958?w=1200&h=800&fit=crop",
     icon: ShoppingBag,
     accentColor: "var(--color-gold-primary)",
     softBg: "var(--color-gold-soft)",
@@ -346,13 +326,10 @@ export const specialistServices: Record<string, SpecialistService> = {
     ],
   },
   "year-end-accounts-outsourcing": {
-    slug: "year-end-accounts-outsourcing",
-    title: "Year-End Accounts Outsourcing",
+    ...serviceIndex["year-end-accounts-outsourcing"],
     badge: "For accounting firms",
     subtitle: "Prepare files for partner review",
-    shortDesc: "Outsource year-end accounts preparation to support your practice. Receive reconciled schedules, proposed adjustments and a query log for partner review.",
     heroDesc: "Send a trial balance and your firm’s working paper format. We prepare the supporting schedules, link balances to evidence and highlight decisions for your reviewer. Your practice retains sign-off and filing responsibility.",
-    heroImage: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=1200&h=800&fit=crop",
     icon: BookOpen,
     accentColor: "var(--color-gold-primary)",
     softBg: "var(--color-gold-soft)",

@@ -8,7 +8,7 @@ import DeferredCaptcha from "../component/common/DeferredCaptcha";
 import type { HCaptchaInstance } from "../component/common/Web3FormsCaptcha";
 import { SERVICE_SEO_ITEMS } from "../lib/seo";
 import { submitWeb3Form } from "../lib/web3forms";
-import { trackConversion } from "../lib/analytics";
+import { trackConversion, trackJourney } from "../lib/analytics";
 import "../css/contact/contact-form.css";
 import "../css/contact/quote.css";
 
@@ -34,6 +34,12 @@ function QuoteRequest({ search }: { search: string }) {
   const [status, setStatus] = useState<"ready" | "sending" | "sent" | "failed">("ready");
   const captcha = useRef<HCaptchaInstance>(null);
   const sending = useRef(false);
+  const started = useRef(false);
+  function startQuote(isFirm: boolean) {
+    if (started.current) return;
+    started.current = true;
+    trackJourney("quote_start", isFirm ? "firm" : "business");
+  }
   const feedback = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -62,6 +68,8 @@ function QuoteRequest({ search }: { search: string }) {
     fields.service = selected.title;
     fields.audience = firm ? "Accounting firm" : "Business";
     setStatus("ready");
+    startQuote(firm);
+    trackJourney("quote_verification", firm ? "firm" : "business");
     setPending(fields);
   }
 
@@ -81,6 +89,7 @@ function QuoteRequest({ search }: { search: string }) {
     } catch {
       sending.current = false;
       setPending(null);
+      trackJourney("quote_failed", firm ? "firm" : "business");
       setStatus("failed");
       return;
     }
@@ -114,13 +123,14 @@ function QuoteRequest({ search }: { search: string }) {
                 <Link to="/services">Explore our services <ArrowRight size={16} /></Link>
               </div>
             ) : (
-              <form onSubmit={requestQuote}>
+              <form onSubmit={requestQuote} onChange={() => startQuote(firm)}>
                 <fieldset disabled={!!pending}>
                   <legend>Who needs support?</legend>
                   <div className="quote-choice">
                     {[false, true].map(isFirm => (
                       <button type="button" key={String(isFirm)} aria-pressed={firm === isFirm}
                         onClick={() => {
+                          startQuote(isFirm);
                           if (firm === isFirm) return;
                           setFirm(isFirm);
                           if (!isFirm && practiceServices.has(service)) setService("");

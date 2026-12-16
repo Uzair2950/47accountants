@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
-import { measurementId, recordPage, trackConversion, setMeasurement } from "../../lib/analytics";
+import { measurementId, recordPage, trackConversion, trackJourney, setMeasurement } from "../../lib/analytics";
 import Link from "./PageLink";
 import "../../css/common/analytics.css";
 
@@ -28,6 +28,7 @@ export default function AnalyticsConsent() {
     const click = (event: MouseEvent) => {
       const link = event.target instanceof Element ? event.target.closest("a") : null;
       if (!link) return;
+      if (link.origin === location.origin && link.pathname === "/quote/") trackJourney("quote_intent", new URL(link.href).searchParams.get("audience") === "firm" ? "firm" : undefined);
       if (link.hostname === "wa.me") trackConversion("whatsapp_click");
       else if (link.protocol === "mailto:") trackConversion("email_click");
       else if (link.protocol === "tel:") trackConversion("phone_click");

@@ -4,6 +4,8 @@ import AnalyticsConsent from "./component/common/AnalyticsConsent";
 import SeoManager from "./component/common/SeoManager";
 
 const Home = lazy(() => import("./screen/Home"));
+const Tools = lazy(() => import("./screen/Tools"));
+const IndustryDetail = lazy(() => import("./screen/IndustryDetail"));
 const TeamProfile = lazy(() => import("./screen/TeamProfile"));
 const About = lazy(() => import("./screen/About"));
 const Services = lazy(() => import("./screen/Services"));
@@ -50,6 +52,8 @@ const App: React.FC = () => {
           <Route path="/about" element={<About />} />
           <Route path="/services" element={<Services />} />
           <Route path="/services/:serviceSlug" element={<ServiceDetailPage />} />
+          <Route path="/tools/:tool?" element={<Tools />} />
+          <Route path="/industries/:sector" element={<IndustryDetail />} />
           <Route path="/industries" element={<Industries />} />
           <Route path="/solutions/for-businesses" element={<ForBusinessesPage />} />
           <Route path="/solutions/outsource-workload" element={<WorkloadOutsourcingPage />} />

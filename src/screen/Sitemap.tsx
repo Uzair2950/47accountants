@@ -1,3 +1,4 @@
+import { planningPages } from "../data/planning";
 import { team } from "../data/team";
 import React from "react";
 import Link from "../component/common/PageLink";
@@ -12,6 +13,7 @@ const primaryLinks = [
   ["About", "/about"],
   ["Services", "/services"],
   ["Industries", "/industries"],
+  ...planningPages.map(item => [item.name, item.path] as const),
   ["Request a custom quote", "/quote"],
   ["Contact", "/contact"],
   ["For Businesses", "/solutions/for-businesses"],
