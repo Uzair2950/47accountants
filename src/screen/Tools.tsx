@@ -1,6 +1,6 @@
-import { useState, type FormEvent } from "react";
+import { useId, useRef, useState, type FormEvent } from "react";
 import { useParams } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronDown, ChevronUp } from "lucide-react";
 import Navbar from "../component/common/Navbar";
 import Footer from "../component/common/Footer";
 import Breadcrumbs from "../component/common/Breadcrumbs";
@@ -13,6 +13,7 @@ import "../css/services/planning.css";
 
 type Calculator = {
   fields: string[];
+  increments?: number[];
   whole?: number[];
   positive?: number[];
   method: string;
@@ -25,6 +26,7 @@ const format = new Intl.NumberFormat("en", { maximumFractionDigits: 2 }).format;
 const calculators: Record<string, Calculator> = {
   "bookkeeping-cost-estimator": {
     fields: ["Transactions per month", "Minutes per transaction", "Monthly review hours", "Hourly cost including employment costs", "Monthly software and overhead"],
+    increments: [10, 1, 1, 1, 1],
     whole: [0],
     method: "Multiply transactions by minutes per transaction and divide by 60. Add review hours, then multiply total hours by your hourly cost and add monthly overhead. Use a blended hourly cost if two people share the work.",
     example: "At 300 transactions taking 3 minutes each, allow 15 hours for processing. Four hours of review bring the total to 19 hours before any one-off catch-up work.",
@@ -36,6 +38,7 @@ const calculators: Record<string, Calculator> = {
   },
   "profitability-calculator": {
     fields: ["Revenue", "Variable operating costs", "Fixed operating costs"],
+    increments: [100, 100, 100],
     method: "Use one period. Subtract both costs from revenue for operating profit, then divide by revenue for margin. Break-even revenue equals fixed costs divided by the contribution margin ratio, assuming a constant sales mix and variable cost per unit.",
     example: "If variable costs absorb 60% of sales, each unit of revenue leaves 0.40 towards fixed costs. Fixed costs of 4,000 require sales of 10,000 to break even. With no sales the ratio is unknown.",
     service: "business-advisory",
@@ -61,6 +64,47 @@ const calculators: Record<string, Calculator> = {
   },
 };
 
+function FigureInput({ label, increment, min, whole, onAdjust }: {
+  label: string;
+  increment: number;
+  min: number;
+  whole: boolean;
+  onAdjust: () => void;
+}) {
+  const id = useId();
+  const ref = useRef<HTMLInputElement>(null);
+
+  // Native step controls validation too. Keep typed cents valid independently of the arrows.
+  function adjust(direction: number) {
+    const input = ref.current;
+    if (!input) return;
+    const current = input.valueAsNumber || 0;
+    const next = Math.round(current * 100 + direction * increment * 100) / 100;
+    input.valueAsNumber = Math.min(Number(input.max), Math.max(min, next));
+    onAdjust();
+  }
+
+  return <div className="planner-field">
+    <label htmlFor={id}>{label}</label>
+    <div className="planner-number">
+      <input ref={ref} id={id} type="number" min={min} max={1000000000} step={whole ? 1 : 0.01} required
+        onKeyDown={event => {
+          if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
+          event.preventDefault();
+          adjust(event.key === "ArrowUp" ? 1 : -1);
+        }} />
+      <div className="planner-arrows">
+        <button type="button" aria-label={"Increase " + label + " by " + increment} onClick={() => adjust(1)}>
+          <ChevronUp size={16} aria-hidden="true" />
+        </button>
+        <button type="button" aria-label={"Decrease " + label + " by " + increment} onClick={() => adjust(-1)}>
+          <ChevronDown size={16} aria-hidden="true" />
+        </button>
+      </div>
+    </div>
+  </div>;
+}
+
 function CalculatorForm({ slug }: { slug: string }) {
   const config = calculators[slug];
   const [rows, setRows] = useState<[string, string][]>([]);
@@ -75,9 +119,9 @@ function CalculatorForm({ slug }: { slug: string }) {
       <h2>Your figures</h2>
       <noscript>Enable JavaScript to calculate results on your device.</noscript>
       <p>{config.service === "outsourcing" ? "Use one group of similar files and separate review time from preparation." : "Use one currency throughout. Amounts are shown in that currency."} Calculations stay in this browser. Results are estimates, not service quotes.</p>
-      {config.fields.map((label, i) => <label key={label}>{label}
-        <input type="number" min={config.positive?.includes(i) ? 0.01 : 0} max={1000000000} step={config.whole?.includes(i) ? 1 : 0.01} required />
-      </label>)}
+      {config.fields.map((label, i) => <FigureInput key={label} label={label}
+        increment={config.increments?.[i] ?? 1} min={config.positive?.includes(i) ? 0.01 : 0}
+        whole={config.whole?.includes(i) ?? false} onAdjust={() => setRows([])} />)}
       <div><button type="submit" className="service-primary-btn">Calculate</button> <button type="reset" className="service-secondary-btn">Reset</button></div>
       <div aria-live="polite" aria-atomic="true">
         {rows.length > 0 && <dl>{rows.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>}

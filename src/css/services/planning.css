@@ -3,12 +3,40 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(24px, 5vw, 64px);
 }
-.planner label { display: block; font-weight: 600; margin: 16px 0; }
+.planner-field { margin: 16px 0; }
+.planner label { display: block; font-weight: 600; }
+.planner-number { position: relative; }
+.planner input::-webkit-inner-spin-button,
+.planner input::-webkit-outer-spin-button { appearance: none; margin: 0; }
+.planner-arrows {
+  position: absolute;
+  inset: 1px 5px 1px auto;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+}
+.planner .planner-arrows button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-secondary);
+  touch-action: manipulation;
+}
+.planner-arrows button:is(:hover, :focus-visible) {
+  color: var(--color-gold-primary);
+  background: var(--color-gold-soft);
+}
 .planner input {
   display: block;
   width: 100%;
   box-sizing: border-box;
-  padding: 12px 14px;
+  appearance: textfield;
+  min-height: 50px;
+  padding: 12px 48px 12px 14px;
   margin-top: 6px;
   font: inherit;
   color: var(--text-primary);
